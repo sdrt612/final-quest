@@ -112,7 +112,10 @@ export function buildZoneScene(zone: ZoneDef): BuiltZoneResult {
       const nb = nodeMap.get(nbId);
       if (!nb) continue;
       const nby = getGroundHeight(nb.position[0], nb.position[2]) + 0.35;
-      linePoints.push(new THREE.Vector3(n.position[0], ny, n.position[2]), new THREE.Vector3(nb.position[0], nby, nb.position[2]));
+      linePoints.push(
+        new THREE.Vector3(n.position[0], ny, n.position[2]),
+        new THREE.Vector3(nb.position[0], nby, nb.position[2])
+      );
     }
   }
   if (linePoints.length > 0) {
@@ -183,7 +186,7 @@ function buildRoom(room: DungeonRoomDef, root: THREE.Group, roofMeshes: THREE.Me
       wall.receiveShadow = true;
       g.add(wall);
     } else {
-      const doorW = Math.min(5.2, span * 0.42);
+      const doorW = Math.min(5.8, span * 0.52);
       const segW = (span - doorW) / 2;
       if (segW > 0.3) {
         for (const dir of [-1, 1]) {
@@ -198,10 +201,10 @@ function buildRoom(room: DungeonRoomDef, root: THREE.Group, roofMeshes: THREE.Me
         }
       }
       const lintel = new THREE.Mesh(
-        new THREE.BoxGeometry(isNS ? doorW : wallThick, h * 0.35, isNS ? wallThick : doorW),
+        new THREE.BoxGeometry(isNS ? doorW : wallThick, h * 0.32, isNS ? wallThick : doorW),
         wallMat
       );
-      lintel.position.set(xOff, h * 0.825, zOff);
+      lintel.position.set(xOff, h * 0.84, zOff);
       g.add(lintel);
     }
   };
@@ -224,7 +227,7 @@ function buildRoom(room: DungeonRoomDef, root: THREE.Group, roofMeshes: THREE.Me
   g.add(ceiling);
   roofMeshes.push(ceiling);
 
-  const light = new THREE.PointLight(room.lightColor, room.lightIntensity * 12, Math.max(w, d) * 1.4, 1.5);
+  const light = new THREE.PointLight(room.lightColor, room.lightIntensity * 14, Math.max(w, d) * 1.45, 1.45);
   light.position.set(0, h - 1.5, 0);
   g.add(light);
 
@@ -378,6 +381,78 @@ function buildProp(
     const pt = new THREE.PointLight(prop.emissive ?? '#ff8822', 12, 14, 1.6);
     pt.position.y = 0.8;
     g.add(flame, pt);
+  } else if (prop.kind === 'brazier') {
+    const bowl = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.65, 0.35, 0.95, 8),
+      new THREE.MeshStandardMaterial({ color: '#27272a', metalness: 0.7, roughness: 0.4 })
+    );
+    bowl.position.y = 0.5;
+    const fire = new THREE.Mesh(
+      new THREE.ConeGeometry(0.45, 0.9, 7),
+      new THREE.MeshBasicMaterial({ color: prop.emissive ?? '#ff5511' })
+    );
+    fire.position.y = 1.25;
+    const pt = new THREE.PointLight(prop.emissive ?? '#ff5511', 15, 18, 1.5);
+    pt.position.y = 1.6;
+    g.add(bowl, fire, pt);
+    colliderRadius = 0.65 * prop.scale;
+  } else if (prop.kind === 'cage') {
+    const ironMat = new THREE.MeshStandardMaterial({ color: '#3f3f46', metalness: 0.8, roughness: 0.4 });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 1.4), ironMat);
+    top.position.y = 2.4;
+    const bottom = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 1.4), ironMat);
+    bottom.position.y = 0.1;
+    g.add(top, bottom);
+    for (const bx of [-0.6, 0, 0.6]) {
+      for (const bz of [-0.6, 0.6]) {
+        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.3, 6), ironMat);
+        bar.position.set(bx, 1.25, bz);
+        g.add(bar);
+      }
+    }
+    colliderRadius = 0.9 * prop.scale;
+  } else if (prop.kind === 'bookshelf') {
+    const woodMat = new THREE.MeshStandardMaterial({ color: '#3b2416', roughness: 0.85 });
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.6, 0.7), woodMat);
+    frame.position.y = 1.8;
+    const books = new THREE.Mesh(
+      new THREE.BoxGeometry(2.3, 3.1, 0.55),
+      new THREE.MeshStandardMaterial({ color: '#581c87', roughness: 0.7 })
+    );
+    books.position.set(0, 1.8, 0.12);
+    g.add(frame, books);
+    colliderRadius = 1.2 * prop.scale;
+  } else if (prop.kind === 'throne') {
+    const stoneMat = new THREE.MeshStandardMaterial({ color: '#2b131c', metalness: 0.4, roughness: 0.55 });
+    const glowMat = new THREE.MeshStandardMaterial({
+      color: prop.emissive ?? '#e11d48',
+      emissive: prop.emissive ?? '#e11d48',
+      emissiveIntensity: 1.1,
+    });
+    const dais = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.5, 2.6), stoneMat);
+    dais.position.y = 0.25;
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.9, 1.4), stoneMat);
+    seat.position.y = 0.95;
+    const back = new THREE.Mesh(new THREE.BoxGeometry(1.9, 3.6, 0.4), stoneMat);
+    back.position.set(0, 2.3, -0.55);
+    const crest = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), glowMat);
+    crest.position.set(0, 4.3, -0.55);
+    g.add(dais, seat, back, crest);
+    colliderRadius = 1.6 * prop.scale;
+  } else if (prop.kind === 'bone_pile') {
+    const boneMat = new THREE.MeshStandardMaterial({ color: '#d6d3c4', roughness: 0.8 });
+    const mound = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8, 0), boneMat);
+    mound.scale.set(1.4, 0.5, 1.3);
+    mound.position.y = 0.25;
+    g.add(mound);
+  } else if (prop.kind === 'chain') {
+    const chainMat = new THREE.MeshStandardMaterial({ color: '#52525b', metalness: 0.85, roughness: 0.35 });
+    for (let i = 0; i < 6; i++) {
+      const link = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.045, 6, 12), chainMat);
+      link.position.y = 2.8 + i * 0.55;
+      link.rotation.y = (i % 2) * (Math.PI / 2);
+      g.add(link);
+    }
   } else if (prop.kind === 'table') {
     const top = new THREE.Mesh(
       new THREE.BoxGeometry(2.2, 0.16, 1.2),
@@ -392,7 +467,7 @@ function buildProp(
       new THREE.MeshStandardMaterial({
         color: prop.kind === 'altar' ? '#3b2c4d' : '#334155',
         emissive: prop.emissive ?? '#000000',
-        emissiveIntensity: prop.emissive ? 0.6 : 0,
+        emissiveIntensity: prop.emissive ? 0.65 : 0,
       })
     );
     base.position.y = 0.5;

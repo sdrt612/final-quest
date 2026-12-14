@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { LightingPreset } from '@final-quest/schemas';
 
 export interface EngineStats {
@@ -14,6 +15,8 @@ export class CoreEngine {
   readonly scene: THREE.Scene;
   readonly camera: THREE.PerspectiveCamera;
   readonly gltfLoader = new GLTFLoader();
+
+  private static glbTemplateCache = new Map<string, Promise<THREE.Object3D>>();
 
   private ambientLight: THREE.HemisphereLight;
   private dirLight: THREE.DirectionalLight;
@@ -52,8 +55,8 @@ export class CoreEngine {
     this.dirLight.castShadow = true;
     this.dirLight.shadow.mapSize.set(2048, 2048);
     this.dirLight.shadow.camera.near = 2;
-    this.dirLight.shadow.camera.far = 140;
-    const d = 48;
+    this.dirLight.shadow.camera.far = 160;
+    const d = 56;
     this.dirLight.shadow.camera.left = -d;
     this.dirLight.shadow.camera.right = d;
     this.dirLight.shadow.camera.top = d;
@@ -76,6 +79,7 @@ export class CoreEngine {
       tavern: { bg: '#1c120d', sky: '#ffbe76', ground: '#2e1c13', dir: '#ff9f43', dirInt: 1.15, ambInt: 0.7 },
       cave_crystal: { bg: '#0b1626', sky: '#38bdf8', ground: '#101828', dir: '#67e8f9', dirInt: 0.95, ambInt: 0.65 },
       dungeon_obsidian: { bg: '#120b1a', sky: '#c084fc', ground: '#1b1326', dir: '#e879f9', dirInt: 0.9, ambInt: 0.6 },
+      crimson_catacombs: { bg: '#12080d', sky: '#fb7185', ground: '#1c0d14', dir: '#f97316', dirInt: 0.85, ambInt: 0.58 },
     };
 
     const cfg = configs[preset] ?? configs.dawn;
@@ -147,6 +151,59 @@ export class CoreEngine {
         (err) => reject(err)
       );
     });
+  }
+
+  /**
+   * Loads an open-source CC0 GLB model with local-first -> remote CC0 fallback and template caching.
+   */
+  async loadOpenSourceModel(
+    localPath?: string,
+    remoteUrl?: string,
+    targetHeight = 2.0
+  ): Promise<THREE.Group | null> {
+    const candidates = [localPath, remoteUrl].filter((u): u is string => Boolean(u));
+    if (candidates.length === 0) return null;
+
+    for (const url of candidates) {
+      try {
+        let pending = CoreEngine.glbTemplateCache.get(url);
+        if (!pending) {
+          pending = new Promise<THREE.Object3D>((resolve, reject) => {
+            this.gltfLoader.load(
+              url,
+              (gltf) => resolve(gltf.scene),
+              undefined,
+              (err) => reject(err)
+            );
+          });
+          CoreEngine.glbTemplateCache.set(url, pending);
+        }
+        const template = await pending;
+        const cloned = SkeletonUtils.clone(template);
+        const wrapper = new THREE.Group();
+        wrapper.add(cloned);
+
+        const box = new THREE.Box3().setFromObject(wrapper);
+        const size = box.getSize(new THREE.Vector3());
+        const h = Math.max(size.y, 0.01);
+        const scale = targetHeight / h;
+        cloned.scale.setScalar(scale);
+
+        const box2 = new THREE.Box3().setFromObject(wrapper);
+        cloned.position.y -= box2.min.y;
+
+        wrapper.traverse((obj) => {
+          if (obj instanceof THREE.Mesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+        });
+        return wrapper;
+      } catch {
+        CoreEngine.glbTemplateCache.delete(url);
+      }
+    }
+    return null;
   }
 
   dispose() {

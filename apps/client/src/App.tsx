@@ -30,7 +30,7 @@ export const App: React.FC = () => {
   if (!data) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', color: '#94a3b8' }}>
-        正在加载 Final Quest 世界、资产与任务清单...
+        正在加载 Final Quest v1.0.1 世界、资产与任务清单...
       </div>
     );
   }
@@ -40,7 +40,7 @@ export const App: React.FC = () => {
       <header className="top-nav">
         <div className="brand">
           <span>FINAL QUEST</span>
-          <span className="brand-badge">v1.0 AMMORPG</span>
+          <span className="brand-badge">v1.0.1 AMMORPG</span>
         </div>
 
         <nav className="nav-tabs">
@@ -67,7 +67,7 @@ export const App: React.FC = () => {
           </button>
         </nav>
 
-        <div style={{ fontSize: 11, color: '#94a3b8' }}>Three.js · 4-Camera Fusion</div>
+        <div style={{ fontSize: 11, color: '#94a3b8' }}>Three.js · Barbarian + 5-Boss Dungeon</div>
       </header>
 
       {mode === 'play' && <GameView world={data.world} assets={data.assets} quest={data.quest} />}

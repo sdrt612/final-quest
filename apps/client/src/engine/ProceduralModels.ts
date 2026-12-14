@@ -11,6 +11,8 @@ export interface ArticulatedRig {
   legR: THREE.Group;
   sockets: Record<SocketName, THREE.Group>;
   auraRing?: THREE.Mesh;
+  glbVisual?: THREE.Group;
+  proceduralParts: THREE.Object3D[];
   dispose?: () => void;
 }
 
@@ -18,6 +20,7 @@ export function buildCharacterRig(asset: CharacterAsset): ArticulatedRig {
   const root = new THREE.Group();
   root.name = `char_${asset.id}`;
   const scaleFactor = asset.height / 1.8;
+  const isBarbarian = asset.role === 'barbarian';
 
   const matPrimary = new THREE.MeshStandardMaterial({
     color: asset.primaryColor,
@@ -34,33 +37,48 @@ export function buildCharacterRig(asset: CharacterAsset): ArticulatedRig {
     roughness: 0.3,
     metalness: 0.6,
     emissive: asset.accentColor,
-    emissiveIntensity: 0.2,
+    emissiveIntensity: 0.25,
   });
-  const matSkin = new THREE.MeshStandardMaterial({ color: '#e6c2a5', roughness: 0.7 });
+  const matSkin = new THREE.MeshStandardMaterial({ color: isBarbarian ? '#d9a47a' : '#e6c2a5', roughness: 0.7 });
 
   const body = new THREE.Group();
   body.position.y = 0.92;
   root.add(body);
 
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.66, 0.3), matPrimary);
+  // Torso (wider & muscular for Barbarian)
+  const torsoW = isBarbarian ? 0.64 : 0.52;
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, 0.68, isBarbarian ? 0.36 : 0.3), matPrimary);
   torso.castShadow = true;
   body.add(torso);
 
-  const belt = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.33), matAccent);
+  // Chest trim & belt
+  const belt = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.04, 0.11, isBarbarian ? 0.39 : 0.33), matAccent);
   belt.position.y = -0.25;
   body.add(belt);
 
+  // Fur pauldrons for Barbarian
+  if (isBarbarian) {
+    const furMat = new THREE.MeshStandardMaterial({ color: '#4a3525', roughness: 0.95 });
+    const pL = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22, 0), furMat);
+    pL.position.set(-0.4, 0.3, 0);
+    const pR = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22, 0), furMat);
+    pR.position.set(0.4, 0.3, 0);
+    body.add(pL, pR);
+  }
+
+  // Cape / back socket
   const spineBack = new THREE.Group();
-  spineBack.position.set(0, 0.15, -0.18);
+  spineBack.position.set(0, 0.15, -0.2);
   body.add(spineBack);
-  const cape = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.72, 0.05), matSecondary);
+  const cape = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.74, 0.05), matSecondary);
   cape.position.set(0, -0.28, -0.04);
   cape.rotation.x = 0.14;
   cape.castShadow = true;
   spineBack.add(cape);
 
+  // Head
   const head = new THREE.Group();
-  head.position.set(0, 0.48, 0);
+  head.position.set(0, 0.49, 0);
   body.add(head);
   const headMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), matSkin);
   headMesh.castShadow = true;
@@ -75,18 +93,23 @@ export function buildCharacterRig(asset: CharacterAsset): ArticulatedRig {
   const headSocket = new THREE.Group();
   head.add(headSocket);
 
+  // Shoulders & Arms
+  const armOffset = isBarbarian ? 0.42 : 0.36;
   const shoulderL = new THREE.Group();
-  shoulderL.position.set(-0.36, 0.24, 0);
+  shoulderL.position.set(-armOffset, 0.24, 0);
   body.add(shoulderL);
 
   const shoulderR = new THREE.Group();
-  shoulderR.position.set(0.36, 0.24, 0);
+  shoulderR.position.set(armOffset, 0.24, 0);
   body.add(shoulderR);
 
   const armL = new THREE.Group();
-  armL.position.set(-0.36, 0.24, 0);
+  armL.position.set(-armOffset, 0.24, 0);
   body.add(armL);
-  const armLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.56, 0.16), matSecondary);
+  const armLMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(isBarbarian ? 0.2 : 0.16, 0.56, isBarbarian ? 0.2 : 0.16),
+    isBarbarian ? matSkin : matSecondary
+  );
   armLMesh.position.y = -0.24;
   armLMesh.castShadow = true;
   armL.add(armLMesh);
@@ -95,9 +118,12 @@ export function buildCharacterRig(asset: CharacterAsset): ArticulatedRig {
   armL.add(handL);
 
   const armR = new THREE.Group();
-  armR.position.set(0.36, 0.24, 0);
+  armR.position.set(armOffset, 0.24, 0);
   body.add(armR);
-  const armRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.56, 0.16), matSecondary);
+  const armRMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(isBarbarian ? 0.2 : 0.16, 0.56, isBarbarian ? 0.2 : 0.16),
+    isBarbarian ? matSkin : matSecondary
+  );
   armRMesh.position.y = -0.24;
   armRMesh.castShadow = true;
   armR.add(armRMesh);
@@ -105,18 +131,19 @@ export function buildCharacterRig(asset: CharacterAsset): ArticulatedRig {
   handR.position.set(0, -0.52, 0.06);
   armR.add(handR);
 
+  // Legs
   const legL = new THREE.Group();
-  legL.position.set(-0.15, 0.62, 0);
+  legL.position.set(-0.16, 0.62, 0);
   root.add(legL);
-  const legLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.62, 0.2), matSecondary);
+  const legLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.62, 0.22), matSecondary);
   legLMesh.position.y = -0.31;
   legLMesh.castShadow = true;
   legL.add(legLMesh);
 
   const legR = new THREE.Group();
-  legR.position.set(0.15, 0.62, 0);
+  legR.position.set(0.16, 0.62, 0);
   root.add(legR);
-  const legRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.62, 0.2), matSecondary);
+  const legRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.62, 0.22), matSecondary);
   legRMesh.position.y = -0.31;
   legRMesh.castShadow = true;
   legR.add(legRMesh);
@@ -131,6 +158,7 @@ export function buildCharacterRig(asset: CharacterAsset): ArticulatedRig {
     armR,
     legL,
     legR,
+    proceduralParts: [body, legL, legR],
     sockets: {
       hand_r: handR,
       hand_l: handL,
@@ -140,6 +168,28 @@ export function buildCharacterRig(asset: CharacterAsset): ArticulatedRig {
       shoulder_r: shoulderR,
     },
   };
+}
+
+export function attachOpenSourceGlbToRig(rig: ArticulatedRig, glbVisual: THREE.Group) {
+  if (rig.glbVisual) {
+    rig.root.remove(rig.glbVisual);
+  }
+  // Compensate for root.scale so normalized targetHeight stays accurate
+  const invScale = 1 / Math.max(0.01, rig.root.scale.x);
+  glbVisual.scale.setScalar(invScale);
+  rig.glbVisual = glbVisual;
+  rig.root.add(glbVisual);
+  for (const part of rig.proceduralParts) {
+    part.visible = false;
+  }
+}
+
+export function setRigVisualMode(rig: ArticulatedRig, useGlb: boolean) {
+  const showGlb = useGlb && Boolean(rig.glbVisual);
+  if (rig.glbVisual) rig.glbVisual.visible = showGlb;
+  for (const part of rig.proceduralParts) {
+    part.visible = !showGlb;
+  }
 }
 
 export function buildEquipmentMesh(item: EquipmentAsset): THREE.Group {
@@ -153,11 +203,29 @@ export function buildEquipmentMesh(item: EquipmentAsset): THREE.Group {
   const glowMat = new THREE.MeshStandardMaterial({
     color: item.glowColor ?? '#fb923c',
     emissive: item.glowColor ?? '#fb923c',
-    emissiveIntensity: 0.9,
+    emissiveIntensity: 0.95,
     roughness: 0.2,
   });
 
-  if (item.weaponStyle === 'greatsword') {
+  if (item.weaponStyle === 'greataxe') {
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.042, 1.65, 8), mainMat);
+    shaft.position.y = 0.65;
+    const headCore = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.36, 0.14), mainMat);
+    headCore.position.y = 1.25;
+    const bladeL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.56, 0.05), mainMat);
+    bladeL.position.set(-0.28, 1.25, 0);
+    bladeL.rotation.z = 0.15;
+    const edgeL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.52, 0.065), glowMat);
+    edgeL.position.set(-0.48, 1.25, 0);
+    const bladeR = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.56, 0.05), mainMat);
+    bladeR.position.set(0.28, 1.25, 0);
+    bladeR.rotation.z = -0.15;
+    const edgeR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.52, 0.065), glowMat);
+    edgeR.position.set(0.48, 1.25, 0);
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.32, 6), glowMat);
+    spike.position.y = 1.6;
+    g.add(shaft, headCore, bladeL, edgeL, bladeR, edgeR, spike);
+  } else if (item.weaponStyle === 'greatsword') {
     const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 8), mainMat);
     const guard = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.07, 0.1), glowMat);
     guard.position.y = 0.18;
@@ -186,10 +254,18 @@ export function buildEquipmentMesh(item: EquipmentAsset): THREE.Group {
     emblem.position.z = 0.07;
     g.add(body, emblem);
   } else {
-    const crown = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.22, 0.37), mainMat);
-    const crest = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.32, 6), glowMat);
-    crest.position.set(0, 0.22, 0);
-    g.add(crown, crest);
+    // Helmet (with barbarian twin horns if horned)
+    const crown = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.24, 0.38), mainMat);
+    const hornMat = new THREE.MeshStandardMaterial({ color: '#e5dcc5', roughness: 0.55 });
+    const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.34, 6), hornMat);
+    hornL.position.set(-0.24, 0.14, 0);
+    hornL.rotation.z = 0.75;
+    const hornR = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.34, 6), hornMat);
+    hornR.position.set(0.24, 0.14, 0);
+    hornR.rotation.z = -0.75;
+    const crest = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.26, 6), glowMat);
+    crest.position.set(0, 0.2, 0);
+    g.add(crown, hornL, hornR, crest);
   }
 
   g.traverse((obj) => {
@@ -222,7 +298,7 @@ export function buildMonsterRig(asset: MonsterAsset): ArticulatedRig {
   const baseChar: CharacterAsset = {
     id: asset.id,
     name: asset.name,
-    role: 'vanguard',
+    role: asset.archetype === 'butcher_boss' || asset.archetype === 'forge_golem_boss' ? 'barbarian' : 'vanguard',
     source: asset.source,
     license: asset.license,
     height: asset.height,
@@ -235,25 +311,50 @@ export function buildMonsterRig(asset: MonsterAsset): ArticulatedRig {
   const rig = buildCharacterRig(baseChar);
 
   if (asset.tier === 'boss') {
-    const crown = new THREE.Mesh(
-      new THREE.TorusGeometry(0.28, 0.045, 8, 24),
-      new THREE.MeshStandardMaterial({
-        color: asset.accentColor,
-        emissive: asset.accentColor,
-        emissiveIntensity: 1.2,
-      })
-    );
+    const crownMat = new THREE.MeshStandardMaterial({
+      color: asset.accentColor,
+      emissive: asset.accentColor,
+      emissiveIntensity: 1.35,
+    });
+    const crown = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 8, 24), crownMat);
     crown.rotation.x = Math.PI / 2;
     crown.position.y = 0.28;
     rig.head.add(crown);
 
+    // Archetype signature visual accents
+    if (asset.archetype === 'crimson_lord_boss') {
+      const wingMat = new THREE.MeshStandardMaterial({
+        color: '#881337',
+        emissive: '#e11d48',
+        emissiveIntensity: 0.7,
+        side: THREE.DoubleSide,
+      });
+      const wingL = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.35, 4), wingMat);
+      wingL.position.set(-0.55, 0.35, -0.35);
+      wingL.rotation.z = 0.65;
+      const wingR = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.35, 4), wingMat);
+      wingR.position.set(0.55, 0.35, -0.35);
+      wingR.rotation.z = -0.65;
+      rig.body.add(wingL, wingR);
+    } else if (asset.archetype === 'spider_queen_boss') {
+      const legMat = new THREE.MeshStandardMaterial({ color: '#14532d', roughness: 0.6 });
+      for (let i = -1; i <= 1; i += 2) {
+        for (let k = 0; k < 3; k++) {
+          const spLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.02, 1.1, 6), legMat);
+          spLeg.position.set(i * 0.62, -0.1, (k - 1) * 0.28);
+          spLeg.rotation.z = i * 0.75;
+          rig.body.add(spLeg);
+        }
+      }
+    }
+
     const auraRing = new THREE.Mesh(
-      new THREE.RingGeometry(0.8, 1.05, 36),
+      new THREE.RingGeometry(0.85, 1.12, 36),
       new THREE.MeshBasicMaterial({
         color: asset.accentColor,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.75,
       })
     );
     auraRing.rotation.x = -Math.PI / 2;
@@ -266,6 +367,25 @@ export function buildMonsterRig(asset: MonsterAsset): ArticulatedRig {
 }
 
 export function applyProceduralAnim(rig: ArticulatedRig, anim: string, timeSec: number) {
+  // Subtle bounce/spin on GLB visual when active
+  if (rig.glbVisual && rig.glbVisual.visible) {
+    rig.glbVisual.position.y = 0;
+    rig.glbVisual.rotation.set(0, 0, 0);
+    if (anim === 'run') {
+      rig.glbVisual.position.y = Math.abs(Math.sin(timeSec * 10)) * 0.08;
+    } else if (anim === 'combo3') {
+      rig.glbVisual.rotation.y = (timeSec * 14) % (Math.PI * 2);
+    } else if (anim === 'combo1' || anim === 'combo2' || anim === 'boss_slam') {
+      rig.glbVisual.rotation.x = Math.sin(timeSec * 14) * 0.2;
+    } else if (anim === 'dodge') {
+      rig.glbVisual.rotation.x = 0.55;
+    } else if (anim === 'death') {
+      rig.glbVisual.rotation.x = -Math.PI / 2;
+      rig.glbVisual.position.y = 0.25;
+    }
+  }
+
+  // Reset procedural baseline
   rig.body.position.y = 0.92;
   rig.body.rotation.set(0, 0, 0);
   rig.armL.rotation.set(0, 0, 0);
@@ -302,7 +422,7 @@ export function applyProceduralAnim(rig: ArticulatedRig, anim: string, timeSec: 
     rig.armR.rotation.y = swing * 1.2;
     rig.armL.rotation.x = -0.7;
   } else if (anim === 'combo3') {
-    const spin = (timeSec * 10) % (Math.PI * 2);
+    const spin = (timeSec * 12) % (Math.PI * 2);
     rig.body.rotation.y = spin;
     rig.armR.rotation.x = -1.55;
     rig.armL.rotation.x = -1.1;

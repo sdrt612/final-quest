@@ -5,9 +5,11 @@ import { CoreEngine, type EngineStats } from '../engine/CoreEngine';
 import {
   applyProceduralAnim,
   attachEquipment,
+  attachOpenSourceGlbToRig,
   buildCharacterRig,
   buildEquipmentMesh,
   buildMonsterRig,
+  setRigVisualMode,
   type ArticulatedRig,
 } from '../engine/ProceduralModels';
 import { VfxSystem } from '../engine/VfxSystem';
@@ -31,10 +33,11 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
   const [playing, setPlaying] = useState(true);
   const [showHitboxes, setShowHitboxes] = useState(true);
   const [showScaleRef, setShowScaleRef] = useState(true);
+  const [useOpenSourceGlb, setUseOpenSourceGlb] = useState(true);
   const [bossPhase, setBossPhase] = useState(1);
   const [socketOffset, setSocketOffset] = useState<[number, number, number]>([0, 0.05, 0.25]);
   const [socketRotX, setSocketRotX] = useState(1.3);
-  const [glbStatus, setGlbStatus] = useState<string>('支持拖拽或上传外部开源 / AI 生成的 .glb 模型');
+  const [glbStatus, setGlbStatus] = useState<string>('支持 CC0 开源 GLB 实模预览或上传外部 .glb 模型');
   const [stats, setStats] = useState<EngineStats>({ fps: 60, drawCalls: 0, triangles: 0, geometries: 0 });
 
   const engineRef = useRef<CoreEngine | null>(null);
@@ -148,7 +151,15 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
   }, [showScaleRef]);
 
   useEffect(() => {
+    if (activeRigRef.current) {
+      setRigVisualMode(activeRigRef.current, useOpenSourceGlb);
+    }
+  }, [useOpenSourceGlb]);
+
+  useEffect(() => {
+    let cancelled = false;
     const stage = stageGroupRef.current;
+    const engine = engineRef.current;
     stage.clear();
     activeRigRef.current = null;
 
@@ -161,7 +172,7 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
         if (eq) attachEquipment(rig, eq);
       }
       const eqSelected = registry.equipment.find((e) => e.id === selectedEqId);
-      if (eqSelected) {
+      if (eqSelected && tab === 'characters') {
         attachEquipment(rig, eqSelected, {
           position: socketOffset,
           rotation: [socketRotX, 0, 0],
@@ -170,6 +181,20 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
       }
       stage.add(rig.root);
       activeRigRef.current = rig;
+
+      if (engine && (charDef.localModelPath || charDef.modelUrl)) {
+        setGlbStatus(`正在加载开源 CC0 模型：${charDef.name}...`);
+        engine.loadOpenSourceModel(charDef.localModelPath, charDef.modelUrl, charDef.height).then((glb) => {
+          if (cancelled) return;
+          if (glb) {
+            attachOpenSourceGlbToRig(rig, glb);
+            setRigVisualMode(rig, useOpenSourceGlb);
+            setGlbStatus(`已加载 CC0 开源 GLB (${charDef.license})：${charDef.name}`);
+          } else {
+            setGlbStatus(`开源 GLB 离线回退：当前展示程序化骨架 (${charDef.name})`);
+          }
+        });
+      }
     } else if (tab === 'equipment') {
       const eq = registry.equipment.find((e) => e.id === selectedEqId) ?? registry.equipment[0];
       if (!eq) return;
@@ -189,7 +214,25 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
       }
       stage.add(rig.root);
       activeRigRef.current = rig;
+
+      if (engine && (mob.localModelPath || mob.modelUrl)) {
+        setGlbStatus(`正在加载怪物开源 CC0 模型：${mob.name}...`);
+        engine.loadOpenSourceModel(mob.localModelPath, mob.modelUrl, mob.height).then((glb) => {
+          if (cancelled) return;
+          if (glb) {
+            attachOpenSourceGlbToRig(rig, glb);
+            setRigVisualMode(rig, useOpenSourceGlb);
+            setGlbStatus(`已加载 CC0 开源 GLB (${mob.license})：${mob.name}`);
+          } else {
+            setGlbStatus(`开源 GLB 离线回退：当前展示程序化骨架 (${mob.name})`);
+          }
+        });
+      }
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [tab, selectedCharId, selectedEqId, selectedMobId, bossPhase, socketOffset, socketRotX, registry]);
 
   const triggerSelectedVfx = () => {
@@ -218,7 +261,7 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
     <div className="workspace-body">
       <aside className="studio-sidebar">
         <div className="panel-card">
-          <div className="panel-title">资产分类 (Asset Studio)</div>
+          <div className="panel-title">资产分类 (Asset Studio v1.0.1)</div>
           <div className="btn-row">
             <button className={`btn ${tab === 'characters' ? 'active' : ''}`} onClick={() => setTab('characters')}>
               人物/换装
@@ -227,10 +270,18 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
               装备
             </button>
             <button className={`btn ${tab === 'vfx' ? 'active' : ''}`} onClick={() => setTab('vfx')}>
-              法术特效
+              法术特效 ({registry.vfx.length})
             </button>
             <button className={`btn ${tab === 'monsters' ? 'active' : ''}`} onClick={() => setTab('monsters')}>
-              怪物/Boss
+              怪物/Boss ({registry.monsters.length})
+            </button>
+          </div>
+          <div className="btn-row">
+            <button
+              className={`btn ${useOpenSourceGlb ? 'active' : ''}`}
+              onClick={() => setUseOpenSourceGlb((v) => !v)}
+            >
+              {useOpenSourceGlb ? '✓ 开源 CC0 GLB 实模' : '程序化骨架模式'}
             </button>
           </div>
         </div>
@@ -301,7 +352,7 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
 
         {tab === 'vfx' && (
           <div className="panel-card">
-            <div className="panel-title">法术与攻击特效 (VFX + Hitbox)</div>
+            <div className="panel-title">法术与攻击特效 (含野蛮人 10 技能 VFX)</div>
             <div className="item-list">
               {registry.vfx.map((v) => (
                 <div
@@ -327,7 +378,7 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
 
         {tab === 'monsters' && (
           <div className="panel-card">
-            <div className="panel-title">怪物 & 多阶段 Boss</div>
+            <div className="panel-title">怪物 & 5大猩红地牢 Boss</div>
             <div className="item-list">
               {registry.monsters.map((m) => (
                 <div
@@ -351,7 +402,7 @@ export const AssetStudio: React.FC<AssetStudioProps> = ({ registry }) => {
                     className={`btn ${bossPhase === ph.phase ? 'active' : ''}`}
                     onClick={() => setBossPhase(ph.phase)}
                   >
-                    P{ph.phase}
+                    P{ph.phase} {ph.name}
                   </button>
                 ))}
               </div>

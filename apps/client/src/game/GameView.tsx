@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import type { AssetRegistry, MonsterAsset, QuestGraph, WorldManifest } from '@final-quest/schemas';
 import {
   ACTION_SKILLS,
+  BARBARIAN_COMBO_IDS,
+  BARBARIAN_HOTBAR_IDS,
   RARITY_COLORS,
   SUPPORT_GEMS,
   calculateSkillDamage,
@@ -18,6 +20,7 @@ import { buildZoneScene, type BuiltZoneResult } from '../engine/WorldBuilder';
 import {
   applyProceduralAnim,
   attachEquipment,
+  attachOpenSourceGlbToRig,
   buildCharacterRig,
   buildMonsterRig,
   type ArticulatedRig,
@@ -61,19 +64,30 @@ interface GroundLoot {
   z: number;
 }
 
+const CRIMSON_BOSSES = [
+  { id: 'boss_flayer_butcher', label: '① 裂肉屠夫 (西翼刑讯室)' },
+  { id: 'boss_plague_broodmother', label: '② 瘟疫蛛母 (西翼巢穴)' },
+  { id: 'boss_blood_lich', label: '③ 血咒巫妖 (东翼禁书库)' },
+  { id: 'boss_hellforge_titan', label: '④ 熔炉泰坦 (东翼炼狱炉)' },
+  { id: 'boss_crimson_lord', label: '⑤ 猩红领主 (终极王座厅)' },
+] as const;
+
 export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const [zoneId, setZoneId] = useState(world.defaultZoneId);
+  const [zoneId, setZoneId] = useState(
+    world.zones.some((z) => z.id === 'dungeon_crimson_catacombs') ? 'dungeon_crimson_catacombs' : world.defaultZoneId
+  );
   const [cameraMode, setCameraMode] = useState<CameraMode>('MMO_FREE');
-  const [charId, setCharId] = useState(assets.characters[0]?.id ?? 'char_vanguard');
-  const [hp, setHp] = useState(250);
-  const [maxHp] = useState(250);
-  const [mana, setMana] = useState(120);
-  const [maxMana] = useState(120);
-  const [activeGems, setActiveGems] = useState<SupportGemId[]>(['multi_proj', 'increased_aoe']);
+  const [charId, setCharId] = useState(assets.characters[0]?.id ?? 'char_barbarian');
+  const [hp, setHp] = useState(340);
+  const [maxHp] = useState(340);
+  const [mana, setMana] = useState(140);
+  const [maxMana] = useState(140);
+  const [berserkLeft, setBerserkLeft] = useState(0);
+  const [activeGems, setActiveGems] = useState<SupportGemId[]>(['increased_aoe', 'life_leech']);
   const [inventory, setInventory] = useState<LootItem[]>([]);
   const [combatLog, setCombatLog] = useState<string[]>([
-    '欢迎来到 Final Quest！WASD 移动，左键三段连招，1-4 技能，Space 翻滚无敌帧，Q 格挡，F1-F4 切换视角。',
+    'v1.0.1 野蛮人登场！左键3段狂怒连招，1-6 + R 释放10大技能，Space 翻滚无敌帧，Q 格挡，F1-F4 切换视角。',
   ]);
   const [bossHud, setBossHud] = useState<{ name: string; hp: number; maxHp: number; phase: number } | null>(null);
   const [portalHint, setPortalHint] = useState<string | null>(null);
@@ -87,14 +101,15 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
   const netRef = useRef(new NetworkClient());
 
   const playerRigRef = useRef<ArticulatedRig | null>(null);
-  const playerPosRef = useRef(new THREE.Vector3(0, 0, 12));
-  const playerYawRef = useRef(0);
+  const playerPosRef = useRef(new THREE.Vector3(0, 0, 99));
+  const playerYawRef = useRef(Math.PI);
   const playerAnimRef = useRef('idle');
   const animLockUntilRef = useRef(0);
   const comboStepRef = useRef(0);
   const lastComboTimeRef = useRef(0);
   const dodgeUntilRef = useRef(0);
   const parryUntilRef = useRef(0);
+  const berserkUntilRef = useRef(0);
   const hitstopUntilRef = useRef(0);
   const lockedMobIdRef = useRef<string | null>(null);
   const mouseNdcRef = useRef({ x: 0, y: 0 });
@@ -104,6 +119,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
   const lootsRef = useRef<GroundLoot[]>([]);
   const remotePlayersRef = useRef<Map<string, ArticulatedRig>>(new Map());
   const activeGemsRef = useRef<SupportGemId[]>(activeGems);
+  const charIdRef = useRef(charId);
   const hpRef = useRef(hp);
   const manaRef = useRef(mana);
 
@@ -111,7 +127,12 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
     activeGemsRef.current = activeGems;
   }, [activeGems]);
 
+  useEffect(() => {
+    charIdRef.current = charId;
+  }, [charId]);
+
   const activeZone = world.zones.find((z) => z.id === zoneId) ?? world.zones[0];
+  const isBarbarian = charId === 'char_barbarian';
 
   const pushLog = (line: string) => {
     setCombatLog((prev) => [line, ...prev].slice(0, 6));
@@ -121,9 +142,11 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
     const skill = ACTION_SKILLS[skillId];
     const engine = engineRef.current;
     const vfxSys = vfxRef.current;
+    const built = builtRef.current;
     if (!skill || !engine || !vfxSys) return;
+
     if (manaRef.current < skill.manaCost) {
-      pushLog(`法力不足，无法释放 ${skill.name}`);
+      pushLog(`怒气/法力不足，无法释放 ${skill.name}`);
       return;
     }
 
@@ -152,7 +175,35 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
     playerAnimRef.current = skill.animName;
     animLockUntilRef.current = now + skill.windupMs + skill.activeMs;
 
-    const calc = calculateSkillDamage(skill, 42, 38, 0.22, activeGemsRef.current);
+    // Leap Slam physical forward jump
+    if (skill.leapDistance && skill.leapDistance > 0) {
+      const targetX = playerPosRef.current.x + Math.sin(aimYaw) * skill.leapDistance;
+      const targetZ = playerPosRef.current.z + Math.cos(aimYaw) * skill.leapDistance;
+      let blocked = false;
+      if (built) {
+        for (const c of built.colliders) {
+          if (Math.hypot(targetX - c.x, targetZ - c.z) < c.radius + 0.45) {
+            blocked = true;
+            break;
+          }
+        }
+      }
+      if (!blocked) {
+        playerPosRef.current.x = targetX;
+        playerPosRef.current.z = targetZ;
+      }
+    }
+
+    // Wrath of the Berserker self buff
+    if (skill.buffDurationMs && skill.buffDurationMs > 0) {
+      berserkUntilRef.current = now + skill.buffDurationMs;
+      setBerserkLeft(Math.ceil(skill.buffDurationMs / 1000));
+      pushLog(`🔥 【狂战之怒】激活！10秒内全伤害 +65%、移速 +28%、体型巨化！`);
+    }
+
+    const isBerserk = now < berserkUntilRef.current;
+    const baseAtk = isBerserk ? 76 : 48;
+    const calc = calculateSkillDamage(skill, baseAtk, 42, isBerserk ? 0.38 : 0.24, activeGemsRef.current);
     const vfxDef = assets.vfx.find((v) => v.id === skill.vfxId);
     const vfxOrigin =
       skill.hitboxShape === 'ground_aoe' && groundPoint
@@ -160,7 +211,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         : skill.hitboxShape === 'ground_aoe'
           ? playerPosRef.current
               .clone()
-              .add(new THREE.Vector3(Math.sin(aimYaw) * 8, 0, Math.cos(aimYaw) * 8))
+              .add(new THREE.Vector3(Math.sin(aimYaw) * 6.5, 0, Math.cos(aimYaw) * 6.5))
           : playerPosRef.current.clone();
 
     if (vfxDef) {
@@ -194,7 +245,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
               targetX: mob.x,
               targetZ: mob.z,
               radius: skill.range,
-              angleDeg: Math.min(70, skill.angleDeg * calc.projectileCount),
+              angleDeg: Math.min(75, skill.angleDeg * calc.projectileCount),
               shape: 'cone',
             })
           : isPointInHitbox({
@@ -203,7 +254,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
               facingYaw: aimYaw,
               targetX: mob.x,
               targetZ: mob.z,
-              radius: calc.effectiveRadius + 0.8,
+              radius: calc.effectiveRadius + 0.9,
               angleDeg: skill.angleDeg,
               shape: skill.hitboxShape === 'cone' ? 'cone' : 'sphere',
             });
@@ -212,6 +263,12 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
       hitAny = true;
       mob.hp = Math.max(0, mob.hp - calc.damage);
       mob.anim = 'hit';
+
+      // Ancient Spear pulls enemy slightly closer
+      if (skillId === 'barb_ancient_spear') {
+        mob.x = mob.x + (playerPosRef.current.x - mob.x) * 0.45;
+        mob.z = mob.z + (playerPosRef.current.z - mob.z) * 0.45;
+      }
 
       if (calc.leechHeal > 0) {
         hpRef.current = Math.min(maxHp, hpRef.current + calc.leechHeal);
@@ -241,7 +298,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         mob.anim = 'death';
         setKilledTargets((prev) => ({ ...prev, [mob.def.id]: (prev[mob.def.id] ?? 0) + 1 }));
         spawnGroundLoot(mob.def.tier, mob.x, mob.z);
-        pushLog(`击败 ${mob.def.name}！掉落了战利品光柱（按 E 拾取）`);
+        pushLog(`⚔️ 击败 ${mob.def.name}！掉落了战利品光柱（按 E 拾取）`);
       }
     }
 
@@ -316,8 +373,11 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
       } else if (e.button === 0) {
         const now = performance.now();
         if (now - lastComboTimeRef.current > 1100) comboStepRef.current = 0;
-        const seq: SkillId[] = ['combo_1', 'combo_2', 'combo_3'];
-        const skillId = seq[comboStepRef.current % 3];
+        const seq: SkillId[] =
+          charIdRef.current === 'char_barbarian'
+            ? [...BARBARIAN_COMBO_IDS]
+            : ['combo_1', 'combo_2', 'combo_3'];
+        const skillId = seq[comboStepRef.current % seq.length];
         comboStepRef.current++;
         lastComboTimeRef.current = now;
         castSkill(skillId);
@@ -343,6 +403,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
     };
     const onKeyDown = (e: KeyboardEvent) => {
       keysRef.current.add(e.code);
+      const barb = charIdRef.current === 'char_barbarian';
       if (e.code === 'F1') {
         e.preventDefault();
         camRigRef.current.setMode('FPP');
@@ -364,10 +425,13 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         const next = order[(order.indexOf(camRigRef.current.mode) + 1) % order.length];
         camRigRef.current.setMode(next);
         setCameraMode(next);
-      } else if (e.code === 'Digit1') castSkill('whirlwind');
-      else if (e.code === 'Digit2') castSkill('fireball');
-      else if (e.code === 'Digit3') castSkill('frost_nova');
-      else if (e.code === 'Digit4') castSkill('meteor_strike');
+      } else if (e.code === 'Digit1') castSkill(barb ? 'barb_whirlwind' : 'whirlwind');
+      else if (e.code === 'Digit2') castSkill(barb ? 'barb_leap_slam' : 'fireball');
+      else if (e.code === 'Digit3') castSkill(barb ? 'barb_seismic_slam' : 'frost_nova');
+      else if (e.code === 'Digit4') castSkill(barb ? 'barb_hammer_ancients' : 'meteor_strike');
+      else if (e.code === 'Digit5' && barb) castSkill('barb_ancient_spear');
+      else if (e.code === 'Digit6' && barb) castSkill('barb_earthquake');
+      else if (e.code === 'KeyR' && barb) castSkill('barb_wrath_berserker');
       else if (e.code === 'Space') {
         e.preventDefault();
         const now = performance.now();
@@ -406,6 +470,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
     window.addEventListener('keyup', onKeyUp);
 
     let netSyncAccum = 0;
+    let hudTimer = 0;
 
     engine.startLoop((rawDt, elapsed) => {
       const now = performance.now();
@@ -413,8 +478,15 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
       const built = builtRef.current;
 
       if (manaRef.current < maxMana) {
-        manaRef.current = Math.min(maxMana, manaRef.current + dt * 9);
+        manaRef.current = Math.min(maxMana, manaRef.current + dt * 11);
         setMana(Math.round(manaRef.current));
+      }
+
+      const isBerserk = now < berserkUntilRef.current;
+      hudTimer += rawDt;
+      if (hudTimer >= 0.25) {
+        hudTimer = 0;
+        setBerserkLeft(isBerserk ? Math.ceil((berserkUntilRef.current - now) / 1000) : 0);
       }
 
       const keys = keysRef.current;
@@ -426,7 +498,8 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
       if (keys.has('KeyD')) moveX += 1;
 
       const isDodging = now < dodgeUntilRef.current;
-      const moveSpeed = isDodging ? 14.5 : 8.2;
+      const baseSpeed = isBerserk ? 11.2 : 8.8;
+      const moveSpeed = isDodging ? 15.0 : baseSpeed;
 
       if (moveX !== 0 || moveZ !== 0 || isDodging) {
         let dirX = 0;
@@ -475,6 +548,10 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         playerRigRef.current.root.position.copy(playerPosRef.current);
         playerRigRef.current.root.rotation.y = playerYawRef.current;
         playerRigRef.current.head.visible = camRigRef.current.mode !== 'FPP';
+        const targetScale = isBerserk ? 1.24 : 1.0;
+        const charDef = assets.characters.find((c) => c.id === charIdRef.current);
+        const baseScale = (charDef?.height ?? 2.0) / 1.8;
+        playerRigRef.current.root.scale.setScalar(baseScale * targetScale);
         applyProceduralAnim(playerRigRef.current, playerAnimRef.current, elapsed);
       }
 
@@ -486,7 +563,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
           playerPosRef.current.z - portal.position[2]
         );
         if (d <= portal.radius) {
-          nearPortalLabel = `${portal.label}（点击右侧快捷传送或自动进入）`;
+          nearPortalLabel = `${portal.label}（靠近中心自动传送）`;
           if (d <= portal.radius * 0.55) {
             setZoneId(portal.targetZoneId);
             playerPosRef.current.set(...portal.targetSpawn);
@@ -498,6 +575,9 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
       setPortalHint(nearPortalLabel);
 
       let lockTargetPos: THREE.Vector3 | null = null;
+      let nearestBoss: LocalMob | null = null;
+      let nearestBossDist = 28;
+
       for (const mob of mobsRef.current) {
         if (!mob.alive) {
           applyProceduralAnim(mob.rig, 'death', elapsed);
@@ -510,6 +590,11 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         const dx = playerPosRef.current.x - mob.x;
         const dz = playerPosRef.current.z - mob.z;
         const dist = Math.hypot(dx, dz);
+
+        if (mob.def.tier === 'boss' && dist < nearestBossDist) {
+          nearestBossDist = dist;
+          nearestBoss = mob;
+        }
 
         if (mob.telegraphTimer > 0) {
           mob.telegraphTimer -= dt;
@@ -527,12 +612,12 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
               hpRef.current = Math.max(0, hpRef.current - dmg);
               setHp(Math.round(hpRef.current));
               camRigRef.current.triggerShake(0.45);
-              pushLog(`${mob.def.name} 的深渊震击对你造成 ${dmg} 伤害！`);
+              pushLog(`${mob.def.name} 的重击对你造成 ${dmg} 伤害！`);
               if (hpRef.current <= 0) {
                 hpRef.current = maxHp;
                 setHp(maxHp);
                 playerPosRef.current.set(...curZone.playerSpawn);
-                pushLog('生命值归零，已在区域复活点重生！');
+                pushLog('生命值归零，已在地牢入口复活点重生！');
               }
             }
           }
@@ -547,10 +632,10 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
             mob.attackCd = mob.def.tier === 'boss' ? 3.2 : 1.9;
             if (mob.def.tier === 'boss') {
               mob.anim = 'boss_slam';
-              mob.telegraphTimer = 1.3;
+              mob.telegraphTimer = 1.25;
               mob.telegraphX = playerPosRef.current.x;
               mob.telegraphZ = playerPosRef.current.z;
-              mob.telegraphRadius = 5.2 + mob.phase * 0.8;
+              mob.telegraphRadius = 5.0 + mob.phase * 0.85;
               const ring = new THREE.Mesh(
                 new THREE.RingGeometry(mob.telegraphRadius * 0.84, mob.telegraphRadius, 36),
                 new THREE.MeshBasicMaterial({
@@ -561,7 +646,11 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
                 })
               );
               ring.rotation.x = -Math.PI / 2;
-              ring.position.set(mob.telegraphX, (built?.getGroundHeight(mob.telegraphX, mob.telegraphZ) ?? 0) + 0.12, mob.telegraphZ);
+              ring.position.set(
+                mob.telegraphX,
+                (built?.getGroundHeight(mob.telegraphX, mob.telegraphZ) ?? 0) + 0.12,
+                mob.telegraphZ
+              );
               engine.scene.add(ring);
               mob.telegraphMesh = ring;
             } else {
@@ -587,6 +676,15 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         mob.rig.root.position.set(mob.x, mob.y, mob.z);
         mob.rig.root.rotation.y = mob.yaw;
         applyProceduralAnim(mob.rig, mob.anim, elapsed);
+      }
+
+      if (nearestBoss) {
+        setBossHud({
+          name: nearestBoss.def.name,
+          hp: nearestBoss.hp,
+          maxHp: nearestBoss.maxHp,
+          phase: nearestBoss.phase,
+        });
       }
 
       vfxSys.update(dt);
@@ -619,7 +717,9 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
     };
   }, []);
 
+  // Rebuild zone & entities whenever zoneId or selected character changes
   useEffect(() => {
+    let cancelled = false;
     const engine = engineRef.current;
     if (!engine) return;
 
@@ -637,6 +737,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
     builtRef.current = built;
     engine.applyLighting(activeZone.lighting, activeZone.fogColor, activeZone.fogDensity);
 
+    // Player rig + async CC0 GLB visual upgrade
     if (playerRigRef.current) engine.scene.remove(playerRigRef.current.root);
     const charDef = assets.characters.find((c) => c.id === charId) ?? assets.characters[0];
     if (charDef) {
@@ -647,6 +748,12 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
       }
       engine.scene.add(rig.root);
       playerRigRef.current = rig;
+
+      if (charDef.localModelPath || charDef.modelUrl) {
+        engine.loadOpenSourceModel(charDef.localModelPath, charDef.modelUrl, charDef.height).then((glb) => {
+          if (!cancelled && glb) attachOpenSourceGlbToRig(rig, glb);
+        });
+      }
     }
 
     playerPosRef.current.set(...activeZone.playerSpawn);
@@ -668,6 +775,13 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         const y = built.getGroundHeight(sp.position[0], sp.position[2]);
         rig.root.position.set(sp.position[0], y, sp.position[2]);
         engine.scene.add(rig.root);
+
+        if (mobDef.localModelPath || mobDef.modelUrl) {
+          engine.loadOpenSourceModel(mobDef.localModelPath, mobDef.modelUrl, mobDef.height).then((glb) => {
+            if (!cancelled && glb) attachOpenSourceGlbToRig(rig, glb);
+          });
+        }
+
         const localMob: LocalMob = {
           id: sp.id,
           def: mobDef,
@@ -688,7 +802,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
           telegraphRadius: 0,
         };
         mobsRef.current.push(localMob);
-        if (mobDef.tier === 'boss') activeBoss = localMob;
+        if (mobDef.tier === 'boss' && !activeBoss) activeBoss = localMob;
       }
     }
 
@@ -697,6 +811,10 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         ? { name: activeBoss.def.name, hp: activeBoss.hp, maxHp: activeBoss.maxHp, phase: activeBoss.phase }
         : null
     );
+
+    return () => {
+      cancelled = true;
+    };
   }, [activeZone, charId, assets]);
 
   const toggleMultiplayer = () => {
@@ -740,12 +858,14 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
         }
       }
     };
-    net.connect('ws://localhost:3001', '冒险者', charId, zoneId);
+    net.connect('ws://localhost:3001', '野蛮人冒险者', charId, zoneId);
   };
 
   const toggleGem = (gemId: SupportGemId) => {
     setActiveGems((prev) => (prev.includes(gemId) ? prev.filter((g) => g !== gemId) : [...prev, gemId]));
   };
+
+  const defeatedCrimsonCount = CRIMSON_BOSSES.filter((b) => (killedTargets[b.id] ?? 0) > 0).length;
 
   return (
     <div className="workspace-body">
@@ -756,7 +876,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
           {bossHud && (
             <div className="hud-boss-bar">
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4, fontSize: 12 }}>
-                <strong style={{ color: '#e9d5ff' }}>{bossHud.name}</strong>
+                <strong style={{ color: '#fecdd3' }}>{bossHud.name}</strong>
                 <span style={{ color: '#fb923c' }}>
                   Phase {bossHud.phase} · {bossHud.hp} / {bossHud.maxHp}
                 </span>
@@ -766,13 +886,14 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
                   className="bar-fill"
                   style={{
                     width: `${(bossHud.hp / bossHud.maxHp) * 100}%`,
-                    background: 'linear-gradient(90deg, #9333ea, #ef4444)',
+                    background: 'linear-gradient(90deg, #9f1239, #f97316)',
                   }}
                 />
               </div>
             </div>
           )}
 
+          {/* Top Left: Player Status, Class & Camera Switcher */}
           <div className="hud-top-left hud-interactive">
             <div className="panel-card" style={{ background: 'rgba(13, 18, 32, 0.88)' }}>
               <div className="panel-title">
@@ -782,15 +903,23 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
                 </button>
               </div>
               <div>
-                <div style={{ fontSize: 11, marginBottom: 3 }}>HP {hp} / {maxHp}</div>
+                <div style={{ fontSize: 11, marginBottom: 3, display: 'flex', justifyContent: 'space-between' }}>
+                  <span>HP {hp} / {maxHp}</span>
+                  {berserkLeft > 0 && <span style={{ color: '#f97316', fontWeight: 700 }}>🔥 狂战之怒 {berserkLeft}s</span>}
+                </div>
                 <div className="bar-track">
                   <div className="bar-fill" style={{ width: `${(hp / maxHp) * 100}%`, background: '#ef4444' }} />
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: 11, marginBottom: 3 }}>MP {mana} / {maxMana}</div>
+                <div style={{ fontSize: 11, marginBottom: 3 }}>
+                  {isBarbarian ? '怒气 Fury' : '法力 MP'} {mana} / {maxMana}
+                </div>
                 <div className="bar-track">
-                  <div className="bar-fill" style={{ width: `${(mana / maxMana) * 100}%`, background: '#38bdf8' }} />
+                  <div
+                    className="bar-fill"
+                    style={{ width: `${(mana / maxMana) * 100}%`, background: isBarbarian ? '#f97316' : '#38bdf8' }}
+                  />
                 </div>
               </div>
               <div className="btn-row">
@@ -833,9 +962,10 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
             </div>
           </div>
 
+          {/* Top Right: Quick Zone Portals, 5-Boss Seal Tracker, Support Gems & Loot */}
           <div className="hud-top-right hud-interactive">
             <div className="panel-card" style={{ background: 'rgba(13, 18, 32, 0.88)' }}>
-              <div className="panel-title">场景快速传送 (全图/室内/山洞/副本)</div>
+              <div className="panel-title">场景快速传送 (全图/室内/山洞/地牢)</div>
               <div className="btn-row">
                 {world.zones.map((z) => (
                   <button
@@ -852,13 +982,21 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
             </div>
 
             <div className="panel-card" style={{ background: 'rgba(13, 18, 32, 0.88)' }}>
-              <div className="panel-title">任务追踪 · {quest.title}</div>
-              <div style={{ fontSize: 11, color: '#cbd5e1' }}>
-                • 击败语晶魔像：{killedTargets['mob_crystal_golem'] ?? 0} / 1
+              <div className="panel-title">
+                <span>{quest.title}</span>
+                <span style={{ color: '#fb7185' }}>{defeatedCrimsonCount}/5 封印</span>
               </div>
-              <div style={{ fontSize: 11, color: '#cbd5e1' }}>
-                • 击败深渊守望者：{killedTargets['boss_abyssal_warden'] ?? 0} / 1
-              </div>
+              {CRIMSON_BOSSES.map((b) => {
+                const done = (killedTargets[b.id] ?? 0) > 0;
+                return (
+                  <div
+                    key={b.id}
+                    style={{ fontSize: 11, color: done ? '#4ade80' : '#cbd5e1', textDecoration: done ? 'line-through' : 'none' }}
+                  >
+                    {done ? '✓' : '○'} {b.label}
+                  </div>
+                );
+              })}
             </div>
 
             <div className="panel-card" style={{ background: 'rgba(13, 18, 32, 0.88)' }}>
@@ -881,7 +1019,7 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
             {inventory.length > 0 && (
               <div className="panel-card" style={{ background: 'rgba(13, 18, 32, 0.88)' }}>
                 <div className="panel-title">已拾取装备 ({inventory.length})</div>
-                <div style={{ maxHeight: 90, overflowY: 'auto', fontSize: 11 }}>
+                <div style={{ maxHeight: 86, overflowY: 'auto', fontSize: 11 }}>
                   {inventory.map((it) => (
                     <div key={it.instanceId} style={{ color: RARITY_COLORS[it.rarity] }}>
                       ★ {it.name} (+{it.attack}攻/+{it.spellPower}法)
@@ -892,33 +1030,66 @@ export const GameView: React.FC<GameViewProps> = ({ world, assets, quest }) => {
             )}
           </div>
 
+          {/* Bottom Center: Action Skill Bar (10-skill Barbarian Bar or Generic Bar) */}
           <div className="hud-bottom-center hud-interactive">
-            <div className="skill-bar">
-              <div className="skill-slot" onClick={() => castSkill('combo_1')}>
-                <span className="skill-key">LMB</span>
-                <span>三段连招</span>
+            {isBarbarian ? (
+              <div className="skill-bar">
+                <div className="skill-slot" onClick={() => castSkill('barb_cleave')} title="左键三段连招：狂怒顺劈 → 野蛮猛击 → 撕裂血斩">
+                  <span className="skill-key">LMB×3</span>
+                  <span>顺劈/猛击/撕裂</span>
+                </div>
+                {BARBARIAN_HOTBAR_IDS.map((sid, idx) => {
+                  const sk = ACTION_SKILLS[sid];
+                  const keyLabel = idx === 6 ? 'R' : String(idx + 1);
+                  return (
+                    <div
+                      key={sid}
+                      className="skill-slot"
+                      onClick={() => castSkill(sid)}
+                      style={
+                        sid === 'barb_wrath_berserker' && berserkLeft > 0
+                          ? { borderColor: '#f97316', boxShadow: '0 0 12px rgba(249,115,22,0.55)' }
+                          : undefined
+                      }
+                    >
+                      <span className="skill-key">{keyLabel}</span>
+                      <span>{sk.name.split(' ')[0]}</span>
+                    </div>
+                  );
+                })}
+                <div className="skill-slot" onClick={pickupNearbyLoot}>
+                  <span className="skill-key">E</span>
+                  <span>拾取战利品</span>
+                </div>
               </div>
-              <div className="skill-slot" onClick={() => castSkill('whirlwind')}>
-                <span className="skill-key">1</span>
-                <span>旋风破</span>
+            ) : (
+              <div className="skill-bar">
+                <div className="skill-slot" onClick={() => castSkill('combo_1')}>
+                  <span className="skill-key">LMB</span>
+                  <span>三段连招</span>
+                </div>
+                <div className="skill-slot" onClick={() => castSkill('whirlwind')}>
+                  <span className="skill-key">1</span>
+                  <span>旋风破</span>
+                </div>
+                <div className="skill-slot" onClick={() => castSkill('fireball')}>
+                  <span className="skill-key">2</span>
+                  <span>烈焰火球</span>
+                </div>
+                <div className="skill-slot" onClick={() => castSkill('frost_nova')}>
+                  <span className="skill-key">3</span>
+                  <span>冰霜新星</span>
+                </div>
+                <div className="skill-slot" onClick={() => castSkill('meteor_strike')}>
+                  <span className="skill-key">4</span>
+                  <span>天火陨落</span>
+                </div>
+                <div className="skill-slot" onClick={pickupNearbyLoot}>
+                  <span className="skill-key">E</span>
+                  <span>拾取战利品</span>
+                </div>
               </div>
-              <div className="skill-slot" onClick={() => castSkill('fireball')}>
-                <span className="skill-key">2</span>
-                <span>烈焰火球</span>
-              </div>
-              <div className="skill-slot" onClick={() => castSkill('frost_nova')}>
-                <span className="skill-key">3</span>
-                <span>冰霜新星</span>
-              </div>
-              <div className="skill-slot" onClick={() => castSkill('meteor_strike')}>
-                <span className="skill-key">4</span>
-                <span>天火陨落</span>
-              </div>
-              <div className="skill-slot" onClick={pickupNearbyLoot}>
-                <span className="skill-key">E</span>
-                <span>拾取战利品</span>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
