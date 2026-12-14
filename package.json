@@ -1,0 +1,22 @@
+{
+  "name": "final-quest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three.js Action MMORPG with 4-mode camera fusion (WoW + Diablo/PoE2 + Meteor + FPP) and AI-ready World/Asset/Quest Studios",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:client",
+    "dev:client": "npm --workspace=@final-quest/client run dev",
+    "dev:server": "npm --workspace=@final-quest/server run dev",
+    "build": "npm --workspace=@final-quest/schemas run build && npm --workspace=@final-quest/shared run build && npm --workspace=@final-quest/server run build && npm --workspace=@final-quest/client run build",
+    "typecheck": "npm --workspace=@final-quest/schemas run typecheck && npm --workspace=@final-quest/shared run typecheck && npm --workspace=@final-quest/server run typecheck && npm --workspace=@final-quest/client run typecheck",
+    "validate:manifests": "node tools/asset-pipeline/validate-manifests.mjs",
+    "assets:catalog": "node tools/asset-pipeline/opensource-catalog.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
