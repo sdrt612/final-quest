@@ -1,124 +1,182 @@
 {
-  "version": "1.0.0",
-  "questId": "quest_shattered_seal",
-  "title": "碎裂的黑曜封印",
-  "summary": "晨曦谷地的封印正在崩溃。调查语晶山洞的异动，并深入黑曜圣殿击败三阶段 Boss 深渊守望者·玛拉科尔。",
-  "startNodeId": "q_intro",
+  "version": "1.0.1",
+  "questId": "quest_crimson_catacombs_5boss",
+  "title": "血月哀嚎：猩红地牢的五重封印",
+  "summary": "暗黑地牢完整剧本（18 房多分支 · 5 大 Boss · 15+ 分钟通关）：作为狂怒野蛮人深入猩红哀嚎地牢，自由选择西翼（刑讯与瘟疫）或东翼（血库与熔炉）路线斩杀四位守印魔王，最终踏入猩红永夜王座击溃巴尔萨泽。",
+  "startNodeId": "cc_q_01_entry",
   "source": "ai-generated",
   "nodes": [
     {
-      "id": "q_intro",
+      "id": "cc_q_01_entry",
       "type": "dialogue",
-      "title": "长老的紧急召唤",
-      "speaker": "长老·奥德里克",
+      "title": "第一幕 · 地牢铁门前的血誓",
+      "speaker": "守墓长老 · 奥德里克",
       "speakerAssetId": "char_elder_aldric",
       "speakerAnim": "cast",
-      "text": "旅者，晨曦谷地北侧的黑曜祭坛刚刚发出裂响！深渊守望者·玛拉科尔已经苏醒，它的虚空震击正在吞噬整片裂谷。",
-      "cameraShot": {
-        "position": [3.2, 2.1, 4.2],
-        "lookAt": [0, 1.4, 0],
-        "fov": 44,
-        "transitionMs": 700
-      },
-      "nextNodeId": "q_choice_route",
+      "text": "格罗姆什，猩红哀嚎地牢的五重血印已全部反噬！十字枢纽后方分岔为西翼刑讯瘟疫区与东翼血契熔炉区，唯有斩落四位守印魔王，才能彻底撕碎巴尔萨泽的永夜王座。",
+      "cameraShot": { "position": [3.0, 2.0, 4.2], "lookAt": [0, 1.4, 0], "fov": 44, "transitionMs": 700 },
+      "nextNodeId": "cc_q_02_crossroads",
       "choices": []
     },
     {
-      "id": "q_choice_route",
+      "id": "cc_q_02_crossroads",
       "type": "choice",
-      "title": "选择进攻路线",
-      "speaker": "长老·奥德里克",
-      "speakerAssetId": "char_elder_aldric",
-      "speakerAnim": "idle",
-      "text": "你可以先潜入语晶山洞夺取共鸣水晶削弱守望者，或者直接从大世界北侧传送门强攻黑曜圣殿。你怎么决定？",
-      "cameraShot": {
-        "position": [-2.8, 1.9, 3.8],
-        "lookAt": [0, 1.35, 0],
-        "fov": 46,
-        "transitionMs": 650
-      },
+      "title": "第二幕 · 猩红十字枢纽路线抉择",
+      "speaker": "狂怒野蛮人 · 格罗姆什",
+      "speakerAssetId": "char_barbarian",
+      "speakerAnim": "combo1",
+      "text": "穿过尸骸前厅，你站上了猩红十字枢纽。西侧飘来腐肉与铁链的血腥味，东侧传来秘法咏唱与铁砧轰鸣，正北方的哀嚎断桥则直指深处。你决定先攻哪一翼？",
+      "cameraShot": { "position": [-3.0, 2.2, 4.4], "lookAt": [0, 1.5, 0], "fov": 48, "transitionMs": 700 },
       "choices": [
         {
-          "id": "ch_cave",
-          "label": "先探查「语晶山洞」，击碎水晶魔像（稳健路线）",
-          "nextNodeId": "q_obj_cave",
+          "id": "ch_west_first",
+          "label": "先杀入【西翼分支】：刑讯大厅 → 瘟疫暗渠 → 腐化蛛巢（Boss 1 & 2）",
+          "nextNodeId": "cc_q_03_butcher_intro",
           "conditions": [],
-          "setFlags": { "route": "cave_first", "crystalBuff": true }
+          "setFlags": { "firstWing": "west", "westCleared": false }
         },
         {
-          "id": "ch_direct",
-          "label": "直接强闯「黑曜圣殿」正门（高难速通）",
-          "nextNodeId": "q_cutscene_sanctum",
-          "conditions": [{ "key": "playerLevel", "op": "gte", "value": 1 }],
-          "setFlags": { "route": "direct_assault", "crystalBuff": false }
+          "id": "ch_east_first",
+          "label": "先杀入【东翼分支】：禁忌血库 → 白骨悬桥 → 炼狱血炉（Boss 3 & 4）",
+          "nextNodeId": "cc_q_07_lich_intro",
+          "conditions": [],
+          "setFlags": { "firstWing": "east", "eastCleared": false }
         }
       ]
     },
     {
-      "id": "q_obj_cave",
-      "type": "objective",
-      "title": "目标：净化语晶山洞",
-      "speaker": "任务追踪",
-      "text": "前往晨曦谷地东侧进入「语晶山洞」，击败深处的语晶魔像，获得破盾共鸣效果。",
-      "objective": {
-        "kind": "kill",
-        "targetId": "mob_crystal_golem",
-        "targetLabel": "击败 语晶魔像 (Elite)",
-        "requiredCount": 1
-      },
-      "nextNodeId": "q_cutscene_sanctum",
-      "choices": []
-    },
-    {
-      "id": "q_cutscene_sanctum",
+      "id": "cc_q_03_butcher_intro",
       "type": "cutscene",
-      "title": "过场演出：黑曜圣殿苏醒",
-      "speaker": "深渊守望者 · 玛拉科尔",
-      "speakerAssetId": "boss_abyssal_warden",
+      "title": "西翼 Boss 1 · 剥皮屠夫 卡扎克",
+      "speaker": "剥皮屠夫 · 卡扎克",
+      "speakerAssetId": "boss_flayer_butcher",
       "speakerAnim": "boss_slam",
-      "text": "「凡人，你们的钢铁与法术在虚空面前毫无意义……迎接三阶段的审判吧！」",
-      "cameraShot": {
-        "position": [0, 4.8, 9.5],
-        "lookAt": [0, 2.3, 0],
-        "fov": 52,
-        "transitionMs": 1000
-      },
-      "nextNodeId": "q_obj_boss",
+      "text": "「新鲜的血肉……铁钩已经等不及了！让我听听狂战士骨头碎裂的声音！」",
+      "cameraShot": { "position": [0, 3.6, 7.6], "lookAt": [0, 2.0, 0], "fov": 50, "transitionMs": 850 },
+      "nextNodeId": "cc_q_04_obj_butcher",
       "choices": []
     },
     {
-      "id": "q_obj_boss",
+      "id": "cc_q_04_obj_butcher",
       "type": "objective",
-      "title": "最终目标：击败深渊守望者",
-      "speaker": "任务追踪",
-      "text": "在黑曜圣殿 Boss 祭坛灵活切换视角，闪避红圈震击并利用连招与技能石击败深渊守望者·玛拉科尔。",
+      "title": "第一重封印 · 斩杀剥皮屠夫",
+      "speaker": "地牢进度 (1/5)",
+      "text": "在西翼「刑讯大厅」利用翻滚无敌帧躲开重劈，用先祖之锤与裂地猛击击败剥皮屠夫·卡扎克。",
       "objective": {
         "kind": "kill",
-        "targetId": "boss_abyssal_warden",
-        "targetLabel": "击败 深渊守望者 · 玛拉科尔",
+        "targetId": "boss_flayer_butcher",
+        "targetLabel": "击败 Boss 1 · 剥皮屠夫 卡扎克",
         "requiredCount": 1
       },
-      "nextNodeId": "q_reward",
+      "nextNodeId": "cc_q_05_brood_intro",
       "choices": []
     },
     {
-      "id": "q_reward",
+      "id": "cc_q_05_brood_intro",
+      "type": "cutscene",
+      "title": "西翼 Boss 2 · 瘟疫织网母后 维丝拉",
+      "speaker": "瘟疫织网母后 · 维丝拉",
+      "speakerAssetId": "boss_plague_broodmother",
+      "speakerAnim": "cast",
+      "text": "「涉过瘟疫暗渠的愚者啊，你们的怒火终将在剧毒丝茧中化为腐水！」",
+      "cameraShot": { "position": [2.8, 3.2, 7.2], "lookAt": [0, 1.9, 0], "fov": 48, "transitionMs": 850 },
+      "nextNodeId": "cc_q_06_obj_brood",
+      "choices": []
+    },
+    {
+      "id": "cc_q_06_obj_brood",
+      "type": "objective",
+      "title": "第二重封印 · 焚毁腐化蛛巢",
+      "speaker": "地牢进度 (2/5)",
+      "text": "在「腐化蛛巢」开启狂怒旋风斩清理毒雾与刺客，击败瘟疫织网母后·维丝拉，并沿西翼密道折返十字枢纽进攻东翼。",
+      "objective": {
+        "kind": "kill",
+        "targetId": "boss_plague_broodmother",
+        "targetLabel": "击败 Boss 2 · 瘟疫织网母后 维丝拉",
+        "requiredCount": 1
+      },
+      "nextNodeId": "cc_q_07_lich_intro",
+      "choices": []
+    },
+    {
+      "id": "cc_q_07_lich_intro",
+      "type": "cutscene",
+      "title": "东翼 Boss 3 · 血契大巫妖 马洛斯",
+      "speaker": "血契大巫妖 · 马洛斯",
+      "speakerAssetId": "boss_blood_lich",
+      "speakerAnim": "cast",
+      "text": "「野蛮的蛮族竟敢踏入禁忌血库？让血月陨星将你的灵魂钉死在书架之间！」",
+      "cameraShot": { "position": [-2.6, 3.4, 7.5], "lookAt": [0, 2.0, 0], "fov": 46, "transitionMs": 850 },
+      "nextNodeId": "cc_q_08_obj_lich",
+      "choices": []
+    },
+    {
+      "id": "cc_q_08_obj_lich",
+      "type": "objective",
+      "title": "第三重封印 · 粉碎禁忌血典",
+      "speaker": "地牢进度 (3/5)",
+      "text": "在东翼「禁忌血库」用英勇跃击贴身打断大巫妖，使用上古之矛远程压制并击败血契大巫妖·马洛斯。",
+      "objective": {
+        "kind": "kill",
+        "targetId": "boss_blood_lich",
+        "targetLabel": "击败 Boss 3 · 血契大巫妖 马洛斯",
+        "requiredCount": 1
+      },
+      "nextNodeId": "cc_q_09_forge_intro",
+      "choices": []
+    },
+    {
+      "id": "cc_q_09_forge_intro",
+      "type": "cutscene",
+      "title": "东翼 Boss 4 · 熔核铸魂者 伊格尼斯",
+      "speaker": "熔核铸魂者 · 伊格尼斯",
+      "speakerAssetId": "boss_hellforge_titan",
+      "speakerAnim": "boss_slam",
+      "text": "「千度熔铁在血管中沸腾！来吧，用你的血牙巨斧试试能不能劈开我的黑曜护甲！」",
+      "cameraShot": { "position": [0, 4.2, 8.8], "lookAt": [0, 2.3, 0], "fov": 50, "transitionMs": 900 },
+      "nextNodeId": "cc_q_10_obj_forge",
+      "choices": []
+    },
+    {
+      "id": "cc_q_10_obj_forge",
+      "type": "objective",
+      "title": "第四重封印 · 熄灭炼狱血炉",
+      "speaker": "地牢进度 (4/5)",
+      "text": "跨越白骨悬桥进入「炼狱血炉」，躲避熔岩震荡并击败熔核铸魂者·伊格尼斯，随后冲向中路哀嚎断桥与猩红王座。",
+      "objective": {
+        "kind": "kill",
+        "targetId": "boss_hellforge_titan",
+        "targetLabel": "击败 Boss 4 · 熔核铸魂者 伊格尼斯",
+        "requiredCount": 1
+      },
+      "nextNodeId": "cc_q_11_lord_intro",
+      "choices": []
+    },
+    {
+      "id": "cc_q_11_lord_intro",
+      "type": "cutscene",
+      "title": "终章 · 猩红永夜王座：巴尔萨泽苏醒",
+      "speaker": "猩红毁灭领主 · 巴尔萨泽",
+      "speakerAssetId": "boss_crimson_lord",
+      "speakerAnim": "boss_slam",
+      "text": "「四位蠢材都倒在你的斧下了吗……很好！踏上我的猩红王座，感受三阶段永夜终末的绝望吧！」",
+      "cameraShot": { "position": [0, 5.2, 10.5], "lookAt": [0, 2.7, 0], "fov": 54, "transitionMs": 1000 },
+      "nextNodeId": "cc_q_12_victory",
+      "choices": []
+    },
+    {
+      "id": "cc_q_12_victory",
       "type": "reward",
-      "title": "封印重铸 · 传说嘉奖",
-      "speaker": "长老·奥德里克",
+      "title": "血月消散 · 猩红地牢完全制霸",
+      "speaker": "守墓长老 · 奥德里克",
       "speakerAssetId": "char_elder_aldric",
       "speakerAnim": "cast",
-      "text": "干得漂亮！黑曜封印已恢复稳定，请收下晨曦巨剑与炽翼战盔，新的深渊裂隙仍在远方等待着你。",
-      "cameraShot": {
-        "position": [2.2, 1.9, 3.6],
-        "lookAt": [0, 1.4, 0],
-        "fov": 42,
-        "transitionMs": 750
-      },
+      "text": "五位魔王尽数伏诛！猩红哀嚎地牢的诅咒终于终结。狂怒野蛮人·格罗姆什，整片晨曦裂谷将传颂你的威名！",
+      "cameraShot": { "position": [2.4, 2.0, 3.8], "lookAt": [0, 1.4, 0], "fov": 44, "transitionMs": 800 },
       "reward": {
-        "xp": 2500,
-        "gold": 800,
-        "equipmentIds": ["eq_greatsword_dawn", "eq_helm_valkyrie"]
+        "xp": 12000,
+        "gold": 4500,
+        "equipmentIds": ["eq_greataxe_bloodfang", "eq_horned_helm_fury"]
       },
       "choices": []
     }

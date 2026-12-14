@@ -1,68 +1,60 @@
-# Final Quest · v1.0
+# Final Quest (`v1.0.1`)
 
-基于 **Three.js + TypeScript + WebSocket** 的多人在线无锁定 **AMMORPG** 框架与完整 v1.0 实现，内置三大面向 **AI Subagent 协同生产** 的实时 3D 预览器（场景预览器、资产与特效预览器、任务剧情呈现器）。
+基于 **Three.js + TypeScript + WebSocket** 开发的**多人在线无锁定动作 MMORPG (AMMORPG)** 框架与 **AI Subagent 3D 资产/场景/剧情可视化预览工作台**。
 
-## 核心特性（P0 – P4 完整交付）
+融合四套可无缝切换的视角与玩法：**魔兽世界 (MMO Free)** + **暗黑破坏神 / 流放之路 2 (ARPG Iso + 词缀辅助石)** + **流星蝴蝶剑 (动作越肩 + 连招/格挡/闪避无敌帧)** + **第一人称沉浸探索 (FPP)**。
 
-1. **四合一可切换视角融合系统 (`CameraRig`)**
-   - **F1 第一人称 (`FPP`)**：准星无锁定瞄准、隐藏自身头部模型、沉浸探索建筑室内与山洞。
-   - **F2 流星蝴蝶剑式动作越肩 (`ACTION_TPS`)**：近距越肩、支持 `Tab` 目标锁定、翻滚无敌帧 (`Space`)、格挡 (`Q`)、三段轻重连招 (`LMB`)。
-   - **F3 魔兽世界式自由环绕 (`MMO_FREE`)**：右键环视、滚轮无级缩放（拉近无缝切入第一人称）。
-   - **F4 暗黑破坏神 / 流放之路 2 俯视角 (`ARPG_ISO`)**：鼠标地面射线指向施法与挥砍，建筑屋顶与地下城天花板自动半透明淡出。
-2. **三大内置 3D Studio 预览器（与正式游戏共用同一渲染内核）**
-   - **🗺️ 场景预览器 (`World Studio`)**：支持全地图大世界（晨曦谷地）+ 可进入建筑内部（铁炉酒馆）+ 语晶山洞 + 模块化黑曜地下城切换；提供碰撞体、NavMesh 寻路图、Portal 传送门、刷怪/Boss 点调试图层、7 种光照预设以及 **AI Subagent `WorldManifest` JSON Zod 校验热重载**。
-   - **🛡️ 资产预览器 (`Asset Studio`)**：支持人物、装备（实时 Socket 挂点偏移/旋转微调）、法术与攻击特效（联动 Hitbox 线框）、怪物与三阶段 Boss 预览、1.8m 人形比例标尺、来源标签（`opensource` / `ai-generated` / `procedural`），以及**本地/AI 生成 `.glb/.gltf` 文件即拖即看**。
-   - **📜 任务剧情呈现器 (`Quest Studio`)**：可视化任务有向图（DAG）、玩家状态变量模拟（测试分支条件）、3D 实景分镜机位切换、打字机对话演出与 `QuestGraph` JSON 热重载。
-3. **无锁定动作战斗、词缀与掉落系统 (`@final-quest/shared`)**
-   - 前后端同构的命中判定（扇形/球体/弹道/地面 AOE）、顿帧（Hitstop）与相机震动。
-   - PoE2 风格技能辅助石实时生效（多重投射、范围扩大、狂暴增幅、生命偷取）。
-   - 暗黑风格随机词缀装备掉落光柱（普通/魔法/稀有/史诗/传说）与三阶段 Boss 预警圈机制战。
-4. **权威多人在线服务端 (`@final-quest/server`)**
-   - 按区域与副本隔离的 `ZoneRoom`（20Hz 固定 Tick 权威模拟、玩家同步、怪物/Boss 状态机、掉落拾取、`/health` 健康检查），客户端支持一键连入多人服或自动降级为单机本地模拟。
+## v1.0.1 更新内容
 
-## 目录结构
+1. **首个完整可玩职业：狂怒野蛮人 (`char_barbarian` · 格罗姆什)**
+   - 接入 KayKit CC0-1.0 开源 `Barbarian.glb` 实模，支持程序化骨架无缝回退与血牙双刃巨斧 / 狂怒角盔挂点。
+   - 完整实装 **10 个差异化主动/连招技能与专属 3D 攻击特效 (VFX)**：
 
-```text
-final-quest/
-├── packages/
-│   ├── schemas/     # Zod 强校验协议 (WorldManifest / AssetRegistry / QuestGraph)
-│   └── shared/      # 前后端共享战斗公式、辅助石词缀、掉落生成与联机协议
-├── apps/
-│   ├── client/      # Three.js 游戏客户端 + 三大 Studio 预览器 + 默认清单数据
-│   └── server/      # Node.js + WebSocket 权威多人分区/副本服务端
-└── tools/
-    └── asset-pipeline/  # 清单校验脚本 & CC0 开源素材目录工具
-```
+| 键位 | 技能 ID | 技能名称 | 攻击特效 (`kind`) | 核心机制 |
+| :--- | :--- | :--- | :--- | :--- |
+| `LMB-1` | `barb_cleave` | 狂怒顺劈 | `slash_trail` | 135° 宽幅血焰扇形横斩 |
+| `LMB-2` | `barb_bash` | 野蛮猛击 | `leap_impact` | 重锤砸地冲击波 + 强顿帧 |
+| `LMB-3` | `barb_rend` | 撕裂血斩 | `slash_trail` | 210° 大回旋血雾重斩 |
+| `1` | `barb_whirlwind` | 狂怒旋风斩 | `slash_trail` | 360° 狂风斩击，清群怪核心 |
+| `2` | `barb_leap_slam` | 英勇跃击 | `leap_impact` | 物理位移飞跃 9m + 落地震荡波 |
+| `3` | `barb_seismic_slam` | 裂地猛击 | `ground_fissure` | 前方 11m 锥形熔岩岩刺喷发 |
+| `4` | `barb_hammer_ancients` | 先祖之锤 | `hammer_smash` | 召唤巨型金焰先祖战锤重砸 |
+| `5` | `barb_ancient_spear` | 上古之矛 | `chain_spear` | 16m 锁链穿透投矛并将敌人拽近 |
+| `6` | `barb_earthquake` | 山崩地裂 | `meteor_strike` | 7.5m 范围陨石裂地熔岩爆发 |
+| `R` | `barb_wrath_berserker` | 狂战之怒 | `rage_burst` | 10秒巨化状态（全伤 +65%、移速 +28%） |
+
+2. **首个完整大型暗黑地下城：猩红哀嚎地牢 (`dungeon_crimson_catacombs`)**
+   - **18 个几何精确联通的哥特暗黑房间**（占地 `220 × 240`），包含入口墓门、十字祭坛大厅、**西翼（刑讯室 → 瘟疫下水道 → 蛛母巢穴 → 西侧捷径）**、**东翼（禁书库 → 骸骨栈道 → 炼狱熔炉 → 秘密宝库 + 东侧捷径）**、**中央血祭主道（长桥 → 血之礼拜堂 → 试炼长廊 → 42×44m 猩红王座厅）**。
+   - **62 个哥特暗黑道具**（新增铁笼 `cage`、火盆 `brazier`、禁书架 `bookshelf`、血王座 `throne`、骸骨堆 `bone_pile`、悬吊铁链 `chain`）与 **28 处刷怪/Boss点位**，完整探索通关时长 15–25 分钟。
+   - **5 个多阶段 Boss**：① 剥皮屠夫·卡扎克、② 瘟疫织网母后·维丝拉、③ 血契大巫妖·马洛斯、④ 熔核铸魂者·伊格尼斯、⑤ 终极 Boss 猩红毁灭领主·巴尔萨泽（3阶段）。
+   - **完整暗黑地牢分支剧本 (`quest-graph.json`)**：*《血月哀嚎：猩红地牢的五重封印》*，支持在 `Quest Studio` 交互演播分镜、分支路线选择与 3D 镜头预览。
+
+3. **CC0 开源 3D 资产全量接入**
+   - 整合 KayKit Adventurers (`Barbarian/Knight/Mage/Rogue.glb`)、KayKit Skeletons (`Skeleton_Warrior/Mage/Minion/Rogue.glb`) 及 Three.js 官方示例模型，运行时自动按 **本地 `/assets/opensource/*.glb` → 远程 CC0 CORS URL → 程序化骨架** 三级无缝加载。
+   - 新增资产一键拉取工具：`npm run assets:download`（自动下载全部 10 个 `.glb` 并生成 `THIRD_PARTY_LICENSES.md`）。
 
 ## 快速启动
 
 ```bash
-# 1. 安装依赖（Node.js 18+）
+# 1. 安装依赖
 npm install
 
-# 2. 构建共享包并校验全部 JSON 清单
-npm run build
+# 2. (可选) 将 10 个 CC0 开源 .glb 模型下载到本地离线加速
+npm run assets:download
+
+# 3. 校验世界/资产/任务清单并构建全工作区
 npm run validate:manifests
+npm run build
 
-# 3. 启动客户端（游戏模式 + 三大预览器）
-npm run dev:client
-
-# 4. 可选：另开终端启动多人在线服务端 (ws://localhost:3001)
+# 4. 启动前端 (Vite) 与多人权威服务器 (WebSocket :3001)
 npm run dev:server
+npm run dev:client
 ```
 
-## 操控说明
+## 工作区结构
 
-| 按键 | 功能 |
-| :--- | :--- |
-| `W / A / S / D` | 相对相机方向移动 |
-| `鼠标右键拖拽` | 旋转视角 |
-| `鼠标滚轮` | 缩放距离（在 FPP / 流星越肩 / 魔兽自由间无缝过渡） |
-| `F1` / `F2` / `F3` / `F4` / `V` | 切换 第一人称 / 流星越肩 / 魔兽自由 / 暗黑俯视角 |
-| `鼠标左键 (LMB)` | 流星式三段近战连招 |
-| `1` / `2` / `3` / `4` | 旋风破 / 烈焰火球 / 冰霜新星 / 天火陨落 |
-| `Space` / `Q` / `Tab` / `E` | 翻滚无敌帧 / 格挡 / 锁定目标 / 拾取战利品 |
-
-## 开源免费素材目录
-
-运行 `npm run assets:catalog` 可查看推荐的 CC0/商用友好开源素材来源（KayKit、Quaternius、Kenney、Mixamo、Poly Haven、OpenGameArt），下载的 `.glb` 模型可直接拖入「资产预览器」校验缩放与挂点。
+- `packages/schemas`：Zod 清单契约（World / Asset / Quest）
+- `packages/shared`：野蛮人 10 技能战斗数值、PoE2 辅助石、装备词缀掉落、多人协议
+- `apps/client`：Three.js 渲染引擎、4-CameraRig、3 大预览工作台 (`WorldStudio` / `AssetStudio` / `QuestStudio`) 与 `GameView`
+- `apps/server`：20Hz 多人权威状态同步与 Boss AI 服务器
+- `tools/asset-pipeline`：清单校验器与开源 CC0 资产下载脚本

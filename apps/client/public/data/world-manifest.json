@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "worldName": "晨曦裂谷 · Final Quest World",
   "defaultZoneId": "overworld_dawnspire",
   "zones": [
@@ -13,101 +13,48 @@
       "fogColor": "#1d293b",
       "fogDensity": 0.008,
       "groundColor": "#365436",
-      "bounds": [140, 140],
+      "bounds": [140,140],
       "terrainAmplitude": 2.4,
-      "playerSpawn": [0, 0, 12],
+      "playerSpawn": [0,0,12],
       "buildings": [
-        {
-          "id": "bld_ironhearth_tavern",
-          "name": "铁炉酒馆与铁匠铺",
-          "position": [-14, 0, -4],
-          "size": [14, 6.5, 11],
-          "rotationY": 0.25,
-          "wallColor": "#7c6b58",
-          "roofColor": "#6b2e26",
-          "enterable": true,
-          "doorSide": "south",
-          "interiorZoneId": "interior_tavern",
-          "interiorProps": [
-            { "id": "tav_table_1", "kind": "table", "position": [-3, 0, 0], "rotationY": 0, "scale": 1.1, "collidable": true },
-            { "id": "tav_barrel_1", "kind": "barrel", "position": [4, 0, -2], "rotationY": 0, "scale": 1.0, "collidable": true },
-            { "id": "tav_anvil_1", "kind": "anvil", "position": [4.5, 0, 2.5], "rotationY": 0.4, "scale": 1.1, "collidable": true },
-            { "id": "tav_torch_1", "kind": "torch", "position": [0, 2.5, -4.5], "rotationY": 0, "scale": 1, "emissive": "#ff8822", "collidable": false }
-          ]
-        },
-        {
-          "id": "bld_watchtower",
-          "name": "裂谷哨塔",
-          "position": [18, 0, -14],
-          "size": [7, 12, 7],
-          "rotationY": -0.2,
-          "wallColor": "#636a75",
-          "roofColor": "#2e3c54",
-          "enterable": true,
-          "doorSide": "south",
-          "interiorProps": [
-            { "id": "wt_crate_1", "kind": "crate", "position": [0, 0, -1.5], "rotationY": 0.3, "scale": 1, "collidable": true }
-          ]
-        }
+        {"id":"bld_ironhearth_tavern","name":"铁炉酒馆与铁匠铺","position":[-14,0,-4],"size":[14,6.5,11],"rotationY":0.25,"wallColor":"#7c6b58","roofColor":"#6b2e26","enterable":true,"doorSide":"south","interiorZoneId":"interior_tavern","interiorProps":[{"id":"tav_table_1","kind":"table","position":[-3,0,0],"rotationY":0,"scale":1.1,"collidable":true},{"id":"tav_barrel_1","kind":"barrel","position":[4,0,-2],"rotationY":0,"scale":1,"collidable":true},{"id":"tav_anvil_1","kind":"anvil","position":[4.5,0,2.5],"rotationY":0.4,"scale":1.1,"collidable":true},{"id":"tav_torch_1","kind":"torch","position":[0,2.5,-4.5],"rotationY":0,"scale":1,"emissive":"#ff8822","collidable":false}]},
+        {"id":"bld_watchtower","name":"裂谷哨塔","position":[18,0,-14],"size":[7,12,7],"rotationY":-0.2,"wallColor":"#636a75","roofColor":"#2e3c54","enterable":true,"doorSide":"south","interiorProps":[{"id":"wt_crate_1","kind":"crate","position":[0,0,-1.5],"rotationY":0.3,"scale":1,"collidable":true}]}
       ],
       "rooms": [],
       "props": [
-        { "id": "ow_campfire", "kind": "campfire", "position": [0, 0, 3], "rotationY": 0, "scale": 1.2, "emissive": "#ff6d1f", "collidable": true },
-        { "id": "ow_banner_1", "kind": "banner", "position": [-5, 0, 4], "rotationY": 0.3, "scale": 1.2, "color": "#c93b2b", "collidable": false },
-        { "id": "ow_banner_2", "kind": "banner", "position": [5, 0, 4], "rotationY": -0.3, "scale": 1.2, "color": "#2b6fc9", "collidable": false },
-        { "id": "ow_tree_1", "kind": "tree", "position": [-24, 0, 14], "rotationY": 0.4, "scale": 1.4, "collidable": true },
-        { "id": "ow_tree_2", "kind": "tree", "position": [-28, 0, -16], "rotationY": 1.2, "scale": 1.6, "collidable": true },
-        { "id": "ow_tree_3", "kind": "tree", "position": [24, 0, 12], "rotationY": 2.1, "scale": 1.5, "collidable": true },
-        { "id": "ow_tree_4", "kind": "tree", "position": [30, 0, -6], "rotationY": 0.8, "scale": 1.3, "collidable": true },
-        { "id": "ow_tree_5", "kind": "tree", "position": [-8, 0, -28], "rotationY": 1.7, "scale": 1.7, "collidable": true },
-        { "id": "ow_tree_6", "kind": "tree", "position": [10, 0, 26], "rotationY": 0.5, "scale": 1.4, "collidable": true },
-        { "id": "ow_rock_1", "kind": "rock", "position": [16, 0, 16], "rotationY": 0.6, "scale": 2.2, "collidable": true },
-        { "id": "ow_rock_2", "kind": "rock", "position": [-20, 0, -24], "rotationY": 1.9, "scale": 2.6, "collidable": true },
-        { "id": "ow_crystal_1", "kind": "crystal", "position": [26, 0, -22], "rotationY": 0.4, "scale": 1.8, "color": "#38bdf8", "emissive": "#0ea5e9", "collidable": true },
-        { "id": "ow_altar", "kind": "altar", "position": [0, 0, -26], "rotationY": 0, "scale": 1.5, "emissive": "#a855f7", "collidable": true }
+        {"id":"ow_campfire","kind":"campfire","position":[0,0,3],"rotationY":0,"scale":1.2,"emissive":"#ff6d1f","collidable":true},
+        {"id":"ow_banner_1","kind":"banner","position":[-5,0,4],"rotationY":0.3,"scale":1.2,"color":"#c93b2b","collidable":false},
+        {"id":"ow_banner_2","kind":"banner","position":[5,0,4],"rotationY":-0.3,"scale":1.2,"color":"#2b6fc9","collidable":false},
+        {"id":"ow_tree_1","kind":"tree","position":[-24,0,14],"rotationY":0.4,"scale":1.4,"collidable":true},
+        {"id":"ow_tree_2","kind":"tree","position":[-28,0,-16],"rotationY":1.2,"scale":1.6,"collidable":true},
+        {"id":"ow_tree_3","kind":"tree","position":[24,0,12],"rotationY":2.1,"scale":1.5,"collidable":true},
+        {"id":"ow_tree_4","kind":"tree","position":[30,0,-6],"rotationY":0.8,"scale":1.3,"collidable":true},
+        {"id":"ow_tree_5","kind":"tree","position":[-8,0,-28],"rotationY":1.7,"scale":1.7,"collidable":true},
+        {"id":"ow_tree_6","kind":"tree","position":[10,0,26],"rotationY":0.5,"scale":1.4,"collidable":true},
+        {"id":"ow_rock_1","kind":"rock","position":[16,0,16],"rotationY":0.6,"scale":2.2,"collidable":true},
+        {"id":"ow_rock_2","kind":"rock","position":[-20,0,-24],"rotationY":1.9,"scale":2.6,"collidable":true},
+        {"id":"ow_crystal_1","kind":"crystal","position":[26,0,-22],"rotationY":0.4,"scale":1.8,"color":"#38bdf8","emissive":"#0ea5e9","collidable":true},
+        {"id":"ow_altar","kind":"altar","position":[0,0,-26],"rotationY":0,"scale":1.5,"emissive":"#a855f7","collidable":true}
       ],
       "portals": [
-        {
-          "id": "portal_to_tavern",
-          "label": "进入 铁炉酒馆室内",
-          "position": [-12.5, 0, 2.2],
-          "radius": 2.2,
-          "targetZoneId": "interior_tavern",
-          "targetSpawn": [0, 0, 6],
-          "seamless": true
-        },
-        {
-          "id": "portal_to_cave",
-          "label": "进入 语晶山洞 (Cave)",
-          "position": [24, 0, -22],
-          "radius": 3.0,
-          "targetZoneId": "cave_whispering_crystal",
-          "targetSpawn": [0, 0, 16],
-          "seamless": false
-        },
-        {
-          "id": "portal_to_dungeon",
-          "label": "进入 黑曜圣殿地下城 (Dungeon)",
-          "position": [0, 0, -28],
-          "radius": 3.2,
-          "targetZoneId": "dungeon_obsidian_sanctum",
-          "targetSpawn": [0, 0, 28],
-          "seamless": false
-        }
+        {"id":"portal_to_tavern","label":"进入 铁炉酒馆室内","position":[-12.5,0,2.2],"radius":2.2,"targetZoneId":"interior_tavern","targetSpawn":[0,0,6],"seamless":true},
+        {"id":"portal_to_cave","label":"进入 语晶山洞 (Cave)","position":[24,0,-22],"radius":3,"targetZoneId":"cave_whispering_crystal","targetSpawn":[0,0,16],"seamless":false},
+        {"id":"portal_to_dungeon","label":"进入 黑曜圣殿地下城 (Dungeon)","position":[0,0,-28],"radius":3.2,"targetZoneId":"dungeon_obsidian_sanctum","targetSpawn":[0,0,28],"seamless":false},
+        {"id":"portal_to_crimson_catacombs","label":"进入 猩红哀嚎地牢 (5-Boss 大型暗黑地牢)","position":[-14,0,-24],"radius":3.4,"targetZoneId":"dungeon_crimson_catacombs","targetSpawn":[0,0,99],"seamless":false}
       ],
       "spawns": [
-        { "id": "sp_npc_elder", "entityType": "npc", "assetId": "char_elder_aldric", "position": [3.5, 0, 5.5], "rotationY": -0.5, "patrolRadius": 0, "questId": "quest_shattered_seal" },
-        { "id": "sp_mob_goblin_1", "entityType": "monster", "assetId": "mob_goblin_raider", "position": [12, 0, -4], "rotationY": 1.4, "patrolRadius": 6 },
-        { "id": "sp_mob_goblin_2", "entityType": "monster", "assetId": "mob_goblin_raider", "position": [16, 0, 5], "rotationY": 2.1, "patrolRadius": 6 },
-        { "id": "sp_mob_skel_1", "entityType": "monster", "assetId": "mob_skeleton_archer", "position": [-6, 0, -16], "rotationY": 0.2, "patrolRadius": 5 }
+        {"id":"sp_npc_elder","entityType":"npc","assetId":"char_elder_aldric","position":[3.5,0,5.5],"rotationY":-0.5,"patrolRadius":0,"questId":"quest_shattered_seal"},
+        {"id":"sp_mob_goblin_1","entityType":"monster","assetId":"mob_goblin_raider","position":[12,0,-4],"rotationY":1.4,"patrolRadius":6},
+        {"id":"sp_mob_goblin_2","entityType":"monster","assetId":"mob_goblin_raider","position":[16,0,5],"rotationY":2.1,"patrolRadius":6},
+        {"id":"sp_mob_skel_1","entityType":"monster","assetId":"mob_skeleton_archer","position":[-6,0,-16],"rotationY":0.2,"patrolRadius":5}
       ],
       "navMesh": [
-        { "id": "n_spawn", "position": [0, 0.2, 12], "neighbors": ["n_plaza"] },
-        { "id": "n_plaza", "position": [0, 0.2, 3], "neighbors": ["n_spawn", "n_tavern", "n_east", "n_north"] },
-        { "id": "n_tavern", "position": [-12.5, 0.2, 2.2], "neighbors": ["n_plaza"] },
-        { "id": "n_east", "position": [14, 0.2, -2], "neighbors": ["n_plaza", "n_cave"] },
-        { "id": "n_cave", "position": [24, 0.2, -22], "neighbors": ["n_east", "n_north"] },
-        { "id": "n_north", "position": [0, 0.2, -26], "neighbors": ["n_plaza", "n_cave"] }
+        {"id":"n_spawn","position":[0,0.2,12],"neighbors":["n_plaza"]},
+        {"id":"n_plaza","position":[0,0.2,3],"neighbors":["n_spawn","n_tavern","n_east","n_north"]},
+        {"id":"n_tavern","position":[-12.5,0.2,2.2],"neighbors":["n_plaza"]},
+        {"id":"n_east","position":[14,0.2,-2],"neighbors":["n_plaza","n_cave"]},
+        {"id":"n_cave","position":[24,0.2,-22],"neighbors":["n_east","n_north"]},
+        {"id":"n_north","position":[0,0.2,-26],"neighbors":["n_plaza","n_cave"]}
       ]
     },
     {
@@ -120,52 +67,34 @@
       "fogColor": "#231712",
       "fogDensity": 0.018,
       "groundColor": "#4a3324",
-      "bounds": [28, 22],
+      "bounds": [28,22],
       "terrainAmplitude": 0,
-      "playerSpawn": [0, 0, 6],
+      "playerSpawn": [0,0,6],
       "buildings": [],
       "rooms": [
-        {
-          "id": "room_tavern_main",
-          "kind": "hall",
-          "position": [0, 0, 0],
-          "size": [22, 7.5, 16],
-          "connectors": ["south"],
-          "floorColor": "#4c3525",
-          "wallColor": "#6e5542",
-          "lightColor": "#ff9e44",
-          "lightIntensity": 2.8
-        }
+        {"id":"room_tavern_main","kind":"hall","position":[0,0,0],"size":[22,7.5,16],"connectors":["south"],"floorColor":"#4c3525","wallColor":"#6e5542","lightColor":"#ff9e44","lightIntensity":2.8}
       ],
       "props": [
-        { "id": "it_table_1", "kind": "table", "position": [-5, 0, 1], "rotationY": 0, "scale": 1.3, "collidable": true },
-        { "id": "it_table_2", "kind": "table", "position": [5, 0, 1], "rotationY": 0.1, "scale": 1.3, "collidable": true },
-        { "id": "it_anvil", "kind": "anvil", "position": [7.5, 0, -4.5], "rotationY": -0.5, "scale": 1.25, "collidable": true },
-        { "id": "it_campfire", "kind": "campfire", "position": [0, 0, -5.5], "rotationY": 0, "scale": 1.1, "emissive": "#ff6a1a", "collidable": true },
-        { "id": "it_barrel_1", "kind": "barrel", "position": [-8.5, 0, -5], "rotationY": 0, "scale": 1.1, "collidable": true },
-        { "id": "it_barrel_2", "kind": "barrel", "position": [-7.2, 0, -5.4], "rotationY": 0.4, "scale": 1.0, "collidable": true },
-        { "id": "it_torch_l", "kind": "torch", "position": [-9.5, 3, 0], "rotationY": 0, "scale": 1.1, "emissive": "#ff9c38", "collidable": false },
-        { "id": "it_torch_r", "kind": "torch", "position": [9.5, 3, 0], "rotationY": 0, "scale": 1.1, "emissive": "#ff9c38", "collidable": false }
+        {"id":"it_table_1","kind":"table","position":[-5,0,1],"rotationY":0,"scale":1.3,"collidable":true},
+        {"id":"it_table_2","kind":"table","position":[5,0,1],"rotationY":0.1,"scale":1.3,"collidable":true},
+        {"id":"it_anvil","kind":"anvil","position":[7.5,0,-4.5],"rotationY":-0.5,"scale":1.25,"collidable":true},
+        {"id":"it_campfire","kind":"campfire","position":[0,0,-5.5],"rotationY":0,"scale":1.1,"emissive":"#ff6a1a","collidable":true},
+        {"id":"it_barrel_1","kind":"barrel","position":[-8.5,0,-5],"rotationY":0,"scale":1.1,"collidable":true},
+        {"id":"it_barrel_2","kind":"barrel","position":[-7.2,0,-5.4],"rotationY":0.4,"scale":1,"collidable":true},
+        {"id":"it_torch_l","kind":"torch","position":[-9.5,3,0],"rotationY":0,"scale":1.1,"emissive":"#ff9c38","collidable":false},
+        {"id":"it_torch_r","kind":"torch","position":[9.5,3,0],"rotationY":0,"scale":1.1,"emissive":"#ff9c38","collidable":false}
       ],
       "portals": [
-        {
-          "id": "portal_tavern_exit",
-          "label": "离开酒馆 → 晨曦谷地",
-          "position": [0, 0, 7.2],
-          "radius": 2.2,
-          "targetZoneId": "overworld_dawnspire",
-          "targetSpawn": [-11, 0, 5],
-          "seamless": true
-        }
+        {"id":"portal_tavern_exit","label":"离开酒馆 → 晨曦谷地","position":[0,0,7.2],"radius":2.2,"targetZoneId":"overworld_dawnspire","targetSpawn":[-11,0,5],"seamless":true}
       ],
       "spawns": [
-        { "id": "sp_npc_smith", "entityType": "npc", "assetId": "char_elder_aldric", "position": [6.5, 0, -3], "rotationY": -0.8, "patrolRadius": 0 }
+        {"id":"sp_npc_smith","entityType":"npc","assetId":"char_elder_aldric","position":[6.5,0,-3],"rotationY":-0.8,"patrolRadius":0}
       ],
       "navMesh": [
-        { "id": "n_door", "position": [0, 0.2, 6.5], "neighbors": ["n_center"] },
-        { "id": "n_center", "position": [0, 0.2, 0], "neighbors": ["n_door", "n_hearth", "n_smith"] },
-        { "id": "n_hearth", "position": [0, 0.2, -3.5], "neighbors": ["n_center"] },
-        { "id": "n_smith", "position": [6, 0.2, -3], "neighbors": ["n_center"] }
+        {"id":"n_door","position":[0,0.2,6.5],"neighbors":["n_center"]},
+        {"id":"n_center","position":[0,0.2,0],"neighbors":["n_door","n_hearth","n_smith"]},
+        {"id":"n_hearth","position":[0,0.2,-3.5],"neighbors":["n_center"]},
+        {"id":"n_smith","position":[6,0.2,-3],"neighbors":["n_center"]}
       ]
     },
     {
@@ -178,82 +107,36 @@
       "fogColor": "#0c192c",
       "fogDensity": 0.022,
       "groundColor": "#232a38",
-      "bounds": [64, 64],
+      "bounds": [64,64],
       "terrainAmplitude": 0.8,
-      "playerSpawn": [0, 0, 16],
+      "playerSpawn": [0,0,16],
       "buildings": [],
       "rooms": [
-        {
-          "id": "cave_entry",
-          "kind": "cave_chamber",
-          "position": [0, 0, 14],
-          "size": [16, 9, 14],
-          "connectors": ["north", "south"],
-          "floorColor": "#202836",
-          "wallColor": "#2e394d",
-          "lightColor": "#38bdf8",
-          "lightIntensity": 2.6
-        },
-        {
-          "id": "cave_tunnel",
-          "kind": "corridor",
-          "position": [0, 0, 0],
-          "size": [8, 7, 14],
-          "connectors": ["north", "south"],
-          "floorColor": "#1d2431",
-          "wallColor": "#2a3345",
-          "lightColor": "#22d3ee",
-          "lightIntensity": 2.0
-        },
-        {
-          "id": "cave_core",
-          "kind": "cave_chamber",
-          "position": [0, 0, -16],
-          "size": [22, 11, 18],
-          "connectors": ["south"],
-          "floorColor": "#1b2230",
-          "wallColor": "#2d3550",
-          "lightColor": "#818cf8",
-          "lightIntensity": 3.0
-        }
+        {"id":"cave_entry","kind":"cave_chamber","position":[0,0,14],"size":[16,9,14],"connectors":["north","south"],"floorColor":"#202836","wallColor":"#2e394d","lightColor":"#38bdf8","lightIntensity":2.6},
+        {"id":"cave_tunnel","kind":"corridor","position":[0,0,0],"size":[8,7,14],"connectors":["north","south"],"floorColor":"#1d2431","wallColor":"#2a3345","lightColor":"#22d3ee","lightIntensity":2},
+        {"id":"cave_core","kind":"cave_chamber","position":[0,0,-16],"size":[22,11,18],"connectors":["south"],"floorColor":"#1b2230","wallColor":"#2d3550","lightColor":"#818cf8","lightIntensity":3}
       ],
       "props": [
-        { "id": "cv_crys_1", "kind": "crystal", "position": [-5, 0, 11], "rotationY": 0.4, "scale": 2.2, "color": "#38bdf8", "emissive": "#0284c7", "collidable": true },
-        { "id": "cv_crys_2", "kind": "crystal", "position": [6, 0, -12], "rotationY": 1.2, "scale": 2.8, "color": "#a78bfa", "emissive": "#7c3aed", "collidable": true },
-        { "id": "cv_crys_3", "kind": "crystal", "position": [-7, 0, -18], "rotationY": 2.0, "scale": 2.6, "color": "#22d3ee", "emissive": "#06b6d4", "collidable": true },
-        { "id": "cv_stal_1", "kind": "stalactite", "position": [-3, 6.5, 2], "rotationY": 0, "scale": 1.6, "collidable": false },
-        { "id": "cv_stal_2", "kind": "stalactite", "position": [3, 6.5, -3], "rotationY": 0.5, "scale": 1.8, "collidable": false },
-        { "id": "cv_rock_1", "kind": "rock", "position": [4.5, 0, 12], "rotationY": 0.9, "scale": 1.8, "collidable": true },
-        { "id": "cv_altar", "kind": "altar", "position": [0, 0, -21], "rotationY": 0, "scale": 1.4, "emissive": "#38bdf8", "collidable": true }
+        {"id":"cv_crys_1","kind":"crystal","position":[-5,0,11],"rotationY":0.4,"scale":2.2,"color":"#38bdf8","emissive":"#0284c7","collidable":true},
+        {"id":"cv_crys_2","kind":"crystal","position":[6,0,-12],"rotationY":1.2,"scale":2.8,"color":"#a78bfa","emissive":"#7c3aed","collidable":true},
+        {"id":"cv_crys_3","kind":"crystal","position":[-7,0,-18],"rotationY":2,"scale":2.6,"color":"#22d3ee","emissive":"#06b6d4","collidable":true},
+        {"id":"cv_stal_1","kind":"stalactite","position":[-3,6.5,2],"rotationY":0,"scale":1.6,"collidable":false},
+        {"id":"cv_stal_2","kind":"stalactite","position":[3,6.5,-3],"rotationY":0.5,"scale":1.8,"collidable":false},
+        {"id":"cv_rock_1","kind":"rock","position":[4.5,0,12],"rotationY":0.9,"scale":1.8,"collidable":true},
+        {"id":"cv_altar","kind":"altar","position":[0,0,-21],"rotationY":0,"scale":1.4,"emissive":"#38bdf8","collidable":true}
       ],
       "portals": [
-        {
-          "id": "portal_cave_exit",
-          "label": "返回 晨曦谷地",
-          "position": [0, 0, 19.5],
-          "radius": 2.5,
-          "targetZoneId": "overworld_dawnspire",
-          "targetSpawn": [22, 0, -18],
-          "seamless": false
-        },
-        {
-          "id": "portal_cave_to_dungeon",
-          "label": "暗道潜入 黑曜圣殿",
-          "position": [0, 0, -23],
-          "radius": 2.6,
-          "targetZoneId": "dungeon_obsidian_sanctum",
-          "targetSpawn": [0, 0, 28],
-          "seamless": false
-        }
+        {"id":"portal_cave_exit","label":"返回 晨曦谷地","position":[0,0,19.5],"radius":2.5,"targetZoneId":"overworld_dawnspire","targetSpawn":[22,0,-18],"seamless":false},
+        {"id":"portal_cave_to_dungeon","label":"暗道潜入 黑曜圣殿","position":[0,0,-23],"radius":2.6,"targetZoneId":"dungeon_obsidian_sanctum","targetSpawn":[0,0,28],"seamless":false}
       ],
       "spawns": [
-        { "id": "sp_cave_golem", "entityType": "monster", "assetId": "mob_crystal_golem", "position": [0, 0, -15], "rotationY": 0, "patrolRadius": 5 },
-        { "id": "sp_cave_skel", "entityType": "monster", "assetId": "mob_skeleton_archer", "position": [-2, 0, 2], "rotationY": 0, "patrolRadius": 3 }
+        {"id":"sp_cave_golem","entityType":"monster","assetId":"mob_crystal_golem","position":[0,0,-15],"rotationY":0,"patrolRadius":5},
+        {"id":"sp_cave_skel","entityType":"monster","assetId":"mob_skeleton_archer","position":[-2,0,2],"rotationY":0,"patrolRadius":3}
       ],
       "navMesh": [
-        { "id": "cn_1", "position": [0, 0.2, 16], "neighbors": ["cn_2"] },
-        { "id": "cn_2", "position": [0, 0.2, 0], "neighbors": ["cn_1", "cn_3"] },
-        { "id": "cn_3", "position": [0, 0.2, -16], "neighbors": ["cn_2"] }
+        {"id":"cn_1","position":[0,0.2,16],"neighbors":["cn_2"]},
+        {"id":"cn_2","position":[0,0.2,0],"neighbors":["cn_1","cn_3"]},
+        {"id":"cn_3","position":[0,0.2,-16],"neighbors":["cn_2"]}
       ]
     },
     {
@@ -266,77 +149,192 @@
       "fogColor": "#140d1c",
       "fogDensity": 0.018,
       "groundColor": "#1d1926",
-      "bounds": [90, 96],
+      "bounds": [90,96],
       "terrainAmplitude": 0,
-      "playerSpawn": [0, 0, 28],
+      "playerSpawn": [0,0,28],
       "buildings": [],
       "rooms": [
-        {
-          "id": "dg_entry",
-          "kind": "entry",
-          "position": [0, 0, 26],
-          "size": [16, 9, 14],
-          "connectors": ["north"],
-          "floorColor": "#272334",
-          "wallColor": "#3c354f",
-          "lightColor": "#fb923c",
-          "lightIntensity": 2.4
-        },
-        {
-          "id": "dg_corridor",
-          "kind": "corridor",
-          "position": [0, 0, 11],
-          "size": [9, 8, 16],
-          "connectors": ["north", "south"],
-          "floorColor": "#221e2e",
-          "wallColor": "#38314a",
-          "lightColor": "#f97316",
-          "lightIntensity": 2.2
-        },
-        {
-          "id": "dg_boss_arena",
-          "kind": "boss_arena",
-          "position": [0, 0, -14],
-          "size": [34, 14, 34],
-          "connectors": ["south"],
-          "floorColor": "#1c1626",
-          "wallColor": "#322645",
-          "lightColor": "#c084fc",
-          "lightIntensity": 3.4
-        }
+        {"id":"dg_entry","kind":"entry","position":[0,0,26],"size":[16,9,14],"connectors":["north"],"floorColor":"#272334","wallColor":"#3c354f","lightColor":"#fb923c","lightIntensity":2.4},
+        {"id":"dg_corridor","kind":"corridor","position":[0,0,11],"size":[9,8,16],"connectors":["north","south"],"floorColor":"#221e2e","wallColor":"#38314a","lightColor":"#f97316","lightIntensity":2.2},
+        {"id":"dg_boss_arena","kind":"boss_arena","position":[0,0,-14],"size":[34,14,34],"connectors":["south"],"floorColor":"#1c1626","wallColor":"#322645","lightColor":"#c084fc","lightIntensity":3.4}
       ],
       "props": [
-        { "id": "dg_pillar_1", "kind": "pillar", "position": [-10, 0, -6], "rotationY": 0, "scale": 1.6, "collidable": true },
-        { "id": "dg_pillar_2", "kind": "pillar", "position": [10, 0, -6], "rotationY": 0, "scale": 1.6, "collidable": true },
-        { "id": "dg_pillar_3", "kind": "pillar", "position": [-10, 0, -22], "rotationY": 0, "scale": 1.6, "collidable": true },
-        { "id": "dg_pillar_4", "kind": "pillar", "position": [10, 0, -22], "rotationY": 0, "scale": 1.6, "collidable": true },
-        { "id": "dg_torch_1", "kind": "torch", "position": [-3.8, 3.2, 16], "rotationY": 0, "scale": 1.1, "emissive": "#fb923c", "collidable": false },
-        { "id": "dg_torch_2", "kind": "torch", "position": [3.8, 3.2, 16], "rotationY": 0, "scale": 1.1, "emissive": "#fb923c", "collidable": false },
-        { "id": "dg_torch_3", "kind": "torch", "position": [-3.8, 3.2, 6], "rotationY": 0, "scale": 1.1, "emissive": "#fb923c", "collidable": false },
-        { "id": "dg_torch_4", "kind": "torch", "position": [3.8, 3.2, 6], "rotationY": 0, "scale": 1.1, "emissive": "#fb923c", "collidable": false },
-        { "id": "dg_altar", "kind": "altar", "position": [0, 0, -28], "rotationY": 0, "scale": 2.0, "emissive": "#c084fc", "collidable": true }
+        {"id":"dg_pillar_1","kind":"pillar","position":[-10,0,-6],"rotationY":0,"scale":1.6,"collidable":true},
+        {"id":"dg_pillar_2","kind":"pillar","position":[10,0,-6],"rotationY":0,"scale":1.6,"collidable":true},
+        {"id":"dg_pillar_3","kind":"pillar","position":[-10,0,-22],"rotationY":0,"scale":1.6,"collidable":true},
+        {"id":"dg_pillar_4","kind":"pillar","position":[10,0,-22],"rotationY":0,"scale":1.6,"collidable":true},
+        {"id":"dg_torch_1","kind":"torch","position":[-3.8,3.2,16],"rotationY":0,"scale":1.1,"emissive":"#fb923c","collidable":false},
+        {"id":"dg_torch_2","kind":"torch","position":[3.8,3.2,16],"rotationY":0,"scale":1.1,"emissive":"#fb923c","collidable":false},
+        {"id":"dg_torch_3","kind":"torch","position":[-3.8,3.2,6],"rotationY":0,"scale":1.1,"emissive":"#fb923c","collidable":false},
+        {"id":"dg_torch_4","kind":"torch","position":[3.8,3.2,6],"rotationY":0,"scale":1.1,"emissive":"#fb923c","collidable":false},
+        {"id":"dg_altar","kind":"altar","position":[0,0,-28],"rotationY":0,"scale":2,"emissive":"#c084fc","collidable":true}
       ],
       "portals": [
-        {
-          "id": "portal_dg_exit",
-          "label": "撤离副本 → 晨曦谷地",
-          "position": [0, 0, 31],
-          "radius": 2.5,
-          "targetZoneId": "overworld_dawnspire",
-          "targetSpawn": [0, 0, -22],
-          "seamless": false
-        }
+        {"id":"portal_dg_exit","label":"撤离副本 → 晨曦谷地","position":[0,0,31],"radius":2.5,"targetZoneId":"overworld_dawnspire","targetSpawn":[0,0,-22],"seamless":false}
       ],
       "spawns": [
-        { "id": "sp_dg_skel_1", "entityType": "monster", "assetId": "mob_skeleton_archer", "position": [-2.5, 0, 12], "rotationY": 0, "patrolRadius": 3 },
-        { "id": "sp_dg_skel_2", "entityType": "monster", "assetId": "mob_skeleton_archer", "position": [2.5, 0, 10], "rotationY": 0, "patrolRadius": 3 },
-        { "id": "sp_dg_boss", "entityType": "boss", "assetId": "boss_abyssal_warden", "position": [0, 0, -16], "rotationY": 0, "patrolRadius": 4 }
+        {"id":"sp_dg_skel_1","entityType":"monster","assetId":"mob_skeleton_archer","position":[-2.5,0,12],"rotationY":0,"patrolRadius":3},
+        {"id":"sp_dg_skel_2","entityType":"monster","assetId":"mob_skeleton_archer","position":[2.5,0,10],"rotationY":0,"patrolRadius":3},
+        {"id":"sp_dg_boss","entityType":"boss","assetId":"boss_abyssal_warden","position":[0,0,-16],"rotationY":0,"patrolRadius":4}
       ],
       "navMesh": [
-        { "id": "dn_entry", "position": [0, 0.2, 26], "neighbors": ["dn_corr"] },
-        { "id": "dn_corr", "position": [0, 0.2, 11], "neighbors": ["dn_entry", "dn_arena_s"] },
-        { "id": "dn_arena_s", "position": [0, 0.2, -2], "neighbors": ["dn_corr", "dn_arena_c"] },
-        { "id": "dn_arena_c", "position": [0, 0.2, -16], "neighbors": ["dn_arena_s"] }
+        {"id":"dn_entry","position":[0,0.2,26],"neighbors":["dn_corr"]},
+        {"id":"dn_corr","position":[0,0.2,11],"neighbors":["dn_entry","dn_arena_s"]},
+        {"id":"dn_arena_s","position":[0,0.2,-2],"neighbors":["dn_corr","dn_arena_c"]},
+        {"id":"dn_arena_c","position":[0,0.2,-16],"neighbors":["dn_arena_s"]}
+      ]
+    },
+    {
+      "id": "dungeon_crimson_catacombs",
+      "name": "猩红哀嚎地牢 (18室 · 5-Boss 暗黑副本)",
+      "zoneType": "dungeon",
+      "description": "大型多分支哥特暗黑地牢（18个联通房间、东西双翼+秘密宝库+双捷径+中央血祭主道，预计15-25分钟完整通关）：包含裂肉屠夫、瘟疫蛛母、血咒巫妖、炼狱熔炉泰坦与终极Boss猩红领主·卡扎克。",
+      "source": "ai-generated",
+      "lighting": "crimson_catacombs",
+      "fogColor": "#12080d",
+      "fogDensity": 0.016,
+      "groundColor": "#191015",
+      "bounds": [220,240],
+      "terrainAmplitude": 0,
+      "playerSpawn": [0,0,99],
+      "buildings": [],
+      "rooms": [
+        {"id":"cc_gate","kind":"entry","position":[0,0,96],"size":[18,10,16],"connectors":["north"],"floorColor":"#1e171b","wallColor":"#34272e","lightColor":"#f97316","lightIntensity":2.6},
+        {"id":"cc_vestibule","kind":"corridor","position":[0,0,76],"size":[10,9,24],"connectors":["north","south"],"floorColor":"#1a1418","wallColor":"#2e2229","lightColor":"#ea580c","lightIntensity":2.2},
+        {"id":"cc_crossroads","kind":"hall","position":[0,0,50],"size":[24,12,28],"connectors":["north","south","west","east"],"floorColor":"#21181e","wallColor":"#382832","lightColor":"#ef4444","lightIntensity":3},
+        {"id":"cc_west_corr","kind":"corridor","position":[-26,0,50],"size":[28,9,10],"connectors":["east","west"],"floorColor":"#1b1416","wallColor":"#332225","lightColor":"#dc2626","lightIntensity":2.1},
+        {"id":"cc_torture_hall","kind":"boss_arena","position":[-56,0,50],"size":[32,13,30],"connectors":["east","north"],"floorColor":"#241417","wallColor":"#422026","lightColor":"#ef4444","lightIntensity":3.4},
+        {"id":"cc_plague_sewer","kind":"corridor","position":[-56,0,21],"size":[12,8.5,28],"connectors":["south","north"],"floorColor":"#131d17","wallColor":"#223328","lightColor":"#22c55e","lightIntensity":2.2},
+        {"id":"cc_brood_nest","kind":"boss_arena","position":[-56,0,-10],"size":[34,14,34],"connectors":["south","east"],"floorColor":"#142119","wallColor":"#233b2d","lightColor":"#4ade80","lightIntensity":3.2},
+        {"id":"cc_west_shortcut","kind":"corridor","position":[-26,0,-10],"size":[26,9,10],"connectors":["west","east"],"floorColor":"#1a171c","wallColor":"#2f2833","lightColor":"#f59e0b","lightIntensity":2},
+        {"id":"cc_east_corr","kind":"corridor","position":[26,0,50],"size":[28,9,10],"connectors":["west","east"],"floorColor":"#181421","wallColor":"#2e243d","lightColor":"#a855f7","lightIntensity":2.1},
+        {"id":"cc_forbidden_lib","kind":"boss_arena","position":[56,0,50],"size":[32,14,30],"connectors":["west","north"],"floorColor":"#1a1326","wallColor":"#35244a","lightColor":"#c084fc","lightIntensity":3.4},
+        {"id":"cc_bone_catwalk","kind":"corridor","position":[56,0,21],"size":[12,9,28],"connectors":["south","north"],"floorColor":"#1f1614","wallColor":"#3a2722","lightColor":"#f97316","lightIntensity":2.3},
+        {"id":"cc_hell_forge","kind":"boss_arena","position":[56,0,-10],"size":[34,15,34],"connectors":["south","west","north"],"floorColor":"#26140f","wallColor":"#472219","lightColor":"#fb923c","lightIntensity":3.8},
+        {"id":"cc_east_vault","kind":"chamber","position":[56,0,-37],"size":[18,10,20],"connectors":["south"],"floorColor":"#241c12","wallColor":"#45351f","lightColor":"#facc15","lightIntensity":3.2},
+        {"id":"cc_east_shortcut","kind":"corridor","position":[26,0,-10],"size":[26,9,10],"connectors":["east","west"],"floorColor":"#1c1518","wallColor":"#33252b","lightColor":"#f97316","lightIntensity":2},
+        {"id":"cc_central_bridge","kind":"corridor","position":[0,0,20],"size":[10,10,32],"connectors":["south","north"],"floorColor":"#1c1418","wallColor":"#33222b","lightColor":"#dc2626","lightIntensity":2.4},
+        {"id":"cc_blood_chapel","kind":"hall","position":[0,0,-10],"size":[26,14,28],"connectors":["south","north","west","east"],"floorColor":"#221319","wallColor":"#3f202c","lightColor":"#f43f5e","lightIntensity":3.2},
+        {"id":"cc_gauntlet","kind":"corridor","position":[0,0,-40],"size":[12,10,32],"connectors":["south","north"],"floorColor":"#1e1116","wallColor":"#3a1d27","lightColor":"#ef4444","lightIntensity":2.5},
+        {"id":"cc_crimson_throne","kind":"boss_arena","position":[0,0,-78],"size":[42,18,44],"connectors":["south"],"floorColor":"#210e14","wallColor":"#401824","lightColor":"#e11d48","lightIntensity":4.2}
+      ],
+      "props": [
+        {"id":"cc_p_braz_1","kind":"brazier","position":[-6,0,92],"rotationY":0,"scale":1.2,"emissive":"#ff5511","collidable":true},
+        {"id":"cc_p_braz_2","kind":"brazier","position":[6,0,92],"rotationY":0,"scale":1.2,"emissive":"#ff5511","collidable":true},
+        {"id":"cc_p_ban_1","kind":"banner","position":[-7.5,0,98],"rotationY":0,"scale":1.3,"color":"#991b1b","collidable":false},
+        {"id":"cc_p_ban_2","kind":"banner","position":[7.5,0,98],"rotationY":0,"scale":1.3,"color":"#991b1b","collidable":false},
+        {"id":"cc_p_torch_1","kind":"torch","position":[-4.2,3.2,80],"rotationY":0,"scale":1.1,"emissive":"#f97316","collidable":false},
+        {"id":"cc_p_torch_2","kind":"torch","position":[4.2,3.2,80],"rotationY":0,"scale":1.1,"emissive":"#f97316","collidable":false},
+        {"id":"cc_p_torch_3","kind":"torch","position":[-4.2,3.2,70],"rotationY":0,"scale":1.1,"emissive":"#f97316","collidable":false},
+        {"id":"cc_p_torch_4","kind":"torch","position":[4.2,3.2,70],"rotationY":0,"scale":1.1,"emissive":"#f97316","collidable":false},
+        {"id":"cc_p_pil_1","kind":"pillar","position":[-8,0,58],"rotationY":0,"scale":1.3,"collidable":true},
+        {"id":"cc_p_pil_2","kind":"pillar","position":[8,0,58],"rotationY":0,"scale":1.3,"collidable":true},
+        {"id":"cc_p_pil_3","kind":"pillar","position":[-8,0,42],"rotationY":0,"scale":1.3,"collidable":true},
+        {"id":"cc_p_pil_4","kind":"pillar","position":[8,0,42],"rotationY":0,"scale":1.3,"collidable":true},
+        {"id":"cc_p_altar_hub","kind":"altar","position":[0,0,50],"rotationY":0,"scale":1.5,"emissive":"#dc2626","collidable":true},
+        {"id":"cc_p_bone_1","kind":"bone_pile","position":[-9,0,50],"rotationY":0.4,"scale":1.3,"collidable":false},
+        {"id":"cc_p_bone_2","kind":"bone_pile","position":[9,0,50],"rotationY":1.2,"scale":1.3,"collidable":false},
+        {"id":"cc_p_cage_1","kind":"cage","position":[-66,0,58],"rotationY":0.3,"scale":1.3,"collidable":true},
+        {"id":"cc_p_cage_2","kind":"cage","position":[-66,0,42],"rotationY":-0.2,"scale":1.3,"collidable":true},
+        {"id":"cc_p_cage_3","kind":"cage","position":[-46,0,58],"rotationY":0.5,"scale":1.3,"collidable":true},
+        {"id":"cc_p_chain_1","kind":"chain","position":[-60,0,55],"rotationY":0,"scale":1.2,"collidable":false},
+        {"id":"cc_p_chain_2","kind":"chain","position":[-52,0,45],"rotationY":0,"scale":1.2,"collidable":false},
+        {"id":"cc_p_braz_w1","kind":"brazier","position":[-44,0,44],"rotationY":0,"scale":1.2,"emissive":"#dc2626","collidable":true},
+        {"id":"cc_p_braz_w2","kind":"brazier","position":[-68,0,50],"rotationY":0,"scale":1.2,"emissive":"#dc2626","collidable":true},
+        {"id":"cc_p_bone_w1","kind":"bone_pile","position":[-56,0,58],"rotationY":0.8,"scale":1.6,"collidable":false},
+        {"id":"cc_p_crys_p1","kind":"crystal","position":[-60,0,26],"rotationY":0.3,"scale":1.6,"color":"#22c55e","emissive":"#16a34a","collidable":true},
+        {"id":"cc_p_crys_p2","kind":"crystal","position":[-52,0,14],"rotationY":1.1,"scale":1.8,"color":"#4ade80","emissive":"#15803d","collidable":true},
+        {"id":"cc_p_bone_p1","kind":"bone_pile","position":[-65,0,-2],"rotationY":0.4,"scale":1.8,"collidable":false},
+        {"id":"cc_p_bone_p2","kind":"bone_pile","position":[-47,0,-18],"rotationY":2.1,"scale":1.8,"collidable":false},
+        {"id":"cc_p_stal_p1","kind":"stalactite","position":[-62,11,-10],"rotationY":0,"scale":2,"collidable":false},
+        {"id":"cc_p_stal_p2","kind":"stalactite","position":[-50,11,-14],"rotationY":0.6,"scale":2,"collidable":false},
+        {"id":"cc_p_crys_p3","kind":"crystal","position":[-68,0,-18],"rotationY":0.7,"scale":2.2,"color":"#22c55e","emissive":"#16a34a","collidable":true},
+        {"id":"cc_p_crys_p4","kind":"crystal","position":[-44,0,-2],"rotationY":1.8,"scale":2.1,"color":"#84cc16","emissive":"#4d7c0f","collidable":true},
+        {"id":"cc_p_book_1","kind":"bookshelf","position":[68,0,58],"rotationY":-1.57,"scale":1.4,"collidable":true},
+        {"id":"cc_p_book_2","kind":"bookshelf","position":[68,0,50],"rotationY":-1.57,"scale":1.4,"collidable":true},
+        {"id":"cc_p_book_3","kind":"bookshelf","position":[68,0,42],"rotationY":-1.57,"scale":1.4,"collidable":true},
+        {"id":"cc_p_book_4","kind":"bookshelf","position":[44,0,58],"rotationY":1.57,"scale":1.4,"collidable":true},
+        {"id":"cc_p_book_5","kind":"bookshelf","position":[44,0,42],"rotationY":1.57,"scale":1.4,"collidable":true},
+        {"id":"cc_p_crys_e1","kind":"crystal","position":[56,0,61],"rotationY":0,"scale":2,"color":"#c084fc","emissive":"#9333ea","collidable":true},
+        {"id":"cc_p_braz_e1","kind":"brazier","position":[48,0,50],"rotationY":0,"scale":1.2,"emissive":"#a855f7","collidable":true},
+        {"id":"cc_p_braz_e2","kind":"brazier","position":[64,0,50],"rotationY":0,"scale":1.2,"emissive":"#a855f7","collidable":true},
+        {"id":"cc_p_anvil_1","kind":"anvil","position":[66,0,-10],"rotationY":-1.57,"scale":1.8,"emissive":"#f97316","collidable":true},
+        {"id":"cc_p_braz_f1","kind":"brazier","position":[46,0,-2],"rotationY":0,"scale":1.5,"emissive":"#ff4500","collidable":true},
+        {"id":"cc_p_braz_f2","kind":"brazier","position":[46,0,-18],"rotationY":0,"scale":1.5,"emissive":"#ff4500","collidable":true},
+        {"id":"cc_p_braz_f3","kind":"brazier","position":[66,0,-2],"rotationY":0,"scale":1.5,"emissive":"#ff4500","collidable":true},
+        {"id":"cc_p_braz_f4","kind":"brazier","position":[66,0,-18],"rotationY":0,"scale":1.5,"emissive":"#ff4500","collidable":true},
+        {"id":"cc_p_chain_f1","kind":"chain","position":[56,0,-4],"rotationY":0,"scale":1.4,"collidable":false},
+        {"id":"cc_p_vault_altar","kind":"altar","position":[56,0,-42],"rotationY":0,"scale":1.6,"emissive":"#facc15","collidable":true},
+        {"id":"cc_p_vault_c1","kind":"crate","position":[50,0,-39],"rotationY":0.4,"scale":1.2,"collidable":true},
+        {"id":"cc_p_vault_c2","kind":"barrel","position":[62,0,-39],"rotationY":0.2,"scale":1.2,"collidable":true},
+        {"id":"cc_p_chapel_altar","kind":"altar","position":[0,0,-10],"rotationY":0,"scale":1.8,"emissive":"#e11d48","collidable":true},
+        {"id":"cc_p_chapel_b1","kind":"brazier","position":[-9,0,-3],"rotationY":0,"scale":1.2,"emissive":"#e11d48","collidable":true},
+        {"id":"cc_p_chapel_b2","kind":"brazier","position":[9,0,-3],"rotationY":0,"scale":1.2,"emissive":"#e11d48","collidable":true},
+        {"id":"cc_p_chapel_b3","kind":"brazier","position":[-9,0,-17],"rotationY":0,"scale":1.2,"emissive":"#e11d48","collidable":true},
+        {"id":"cc_p_chapel_b4","kind":"brazier","position":[9,0,-17],"rotationY":0,"scale":1.2,"emissive":"#e11d48","collidable":true},
+        {"id":"cc_p_throne","kind":"throne","position":[0,0,-94],"rotationY":0,"scale":1.9,"emissive":"#e11d48","collidable":true},
+        {"id":"cc_p_tpil_1","kind":"pillar","position":[-13,0,-66],"rotationY":0,"scale":1.7,"collidable":true},
+        {"id":"cc_p_tpil_2","kind":"pillar","position":[13,0,-66],"rotationY":0,"scale":1.7,"collidable":true},
+        {"id":"cc_p_tpil_3","kind":"pillar","position":[-13,0,-86],"rotationY":0,"scale":1.7,"collidable":true},
+        {"id":"cc_p_tpil_4","kind":"pillar","position":[13,0,-86],"rotationY":0,"scale":1.7,"collidable":true},
+        {"id":"cc_p_tban_1","kind":"banner","position":[-17,0,-78],"rotationY":1.57,"scale":1.6,"color":"#9f1239","collidable":false},
+        {"id":"cc_p_tban_2","kind":"banner","position":[17,0,-78],"rotationY":-1.57,"scale":1.6,"color":"#9f1239","collidable":false},
+        {"id":"cc_p_tbraz_1","kind":"brazier","position":[-7,0,-91],"rotationY":0,"scale":1.5,"emissive":"#e11d48","collidable":true},
+        {"id":"cc_p_tbraz_2","kind":"brazier","position":[7,0,-91],"rotationY":0,"scale":1.5,"emissive":"#e11d48","collidable":true}
+      ],
+      "portals": [
+        {"id":"portal_cc_exit","label":"撤离 猩红哀嚎地牢 → 晨曦谷地","position":[0,0,102.5],"radius":2.8,"targetZoneId":"overworld_dawnspire","targetSpawn":[-11,0,-21],"seamless":false},
+        {"id":"portal_cc_victory_exit","label":"通关传送阵 → 返回晨曦谷地","position":[0,0,-98],"radius":3,"targetZoneId":"overworld_dawnspire","targetSpawn":[0,0,10],"seamless":false}
+      ],
+      "spawns": [
+        {"id":"sp_cc_v1","entityType":"monster","assetId":"mob_skeleton_archer","position":[-2.5,0,76],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_v2","entityType":"monster","assetId":"mob_blood_cultist","position":[2.5,0,72],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_hub1","entityType":"monster","assetId":"mob_skeleton_archer","position":[-6,0,54],"rotationY":0.4,"patrolRadius":5},
+        {"id":"sp_cc_hub2","entityType":"monster","assetId":"mob_blood_cultist","position":[6,0,54],"rotationY":-0.4,"patrolRadius":5},
+        {"id":"sp_cc_hub3","entityType":"monster","assetId":"mob_plague_rogue","position":[0,0,44],"rotationY":0,"patrolRadius":5},
+        {"id":"sp_cc_w1","entityType":"monster","assetId":"mob_goblin_raider","position":[-22,0,50],"rotationY":1.57,"patrolRadius":4},
+        {"id":"sp_cc_w2","entityType":"monster","assetId":"mob_skeleton_archer","position":[-32,0,50],"rotationY":1.57,"patrolRadius":4},
+        {"id":"sp_cc_boss1","entityType":"boss","assetId":"boss_flayer_butcher","position":[-58,0,50],"rotationY":1.57,"patrolRadius":6},
+        {"id":"sp_cc_w3","entityType":"monster","assetId":"mob_plague_rogue","position":[-56,0,26],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_w4","entityType":"monster","assetId":"mob_blood_cultist","position":[-56,0,15],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_boss2","entityType":"boss","assetId":"boss_plague_broodmother","position":[-56,0,-12],"rotationY":0,"patrolRadius":6},
+        {"id":"sp_cc_ws1","entityType":"monster","assetId":"mob_plague_rogue","position":[-26,0,-10],"rotationY":-1.57,"patrolRadius":4},
+        {"id":"sp_cc_e1","entityType":"monster","assetId":"mob_blood_cultist","position":[22,0,50],"rotationY":-1.57,"patrolRadius":4},
+        {"id":"sp_cc_e2","entityType":"monster","assetId":"mob_skeleton_archer","position":[32,0,50],"rotationY":-1.57,"patrolRadius":4},
+        {"id":"sp_cc_boss3","entityType":"boss","assetId":"boss_blood_lich","position":[58,0,50],"rotationY":-1.57,"patrolRadius":6},
+        {"id":"sp_cc_e3","entityType":"monster","assetId":"mob_skeleton_archer","position":[56,0,25],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_e4","entityType":"monster","assetId":"mob_crystal_golem","position":[56,0,14],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_boss4","entityType":"boss","assetId":"boss_hellforge_titan","position":[56,0,-12],"rotationY":0,"patrolRadius":6},
+        {"id":"sp_cc_vault_guard","entityType":"monster","assetId":"mob_crystal_golem","position":[56,0,-35],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_es1","entityType":"monster","assetId":"mob_blood_cultist","position":[26,0,-10],"rotationY":1.57,"patrolRadius":4},
+        {"id":"sp_cc_c1","entityType":"monster","assetId":"mob_skeleton_archer","position":[-2,0,24],"rotationY":0,"patrolRadius":3},
+        {"id":"sp_cc_c2","entityType":"monster","assetId":"mob_blood_cultist","position":[2,0,14],"rotationY":0,"patrolRadius":3},
+        {"id":"sp_cc_chap1","entityType":"monster","assetId":"mob_plague_rogue","position":[-6,0,-6],"rotationY":0.4,"patrolRadius":5},
+        {"id":"sp_cc_chap2","entityType":"monster","assetId":"mob_blood_cultist","position":[6,0,-14],"rotationY":-0.4,"patrolRadius":5},
+        {"id":"sp_cc_g1","entityType":"monster","assetId":"mob_crystal_golem","position":[0,0,-34],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_g2","entityType":"monster","assetId":"mob_plague_rogue","position":[-3,0,-46],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_g3","entityType":"monster","assetId":"mob_blood_cultist","position":[3,0,-46],"rotationY":0,"patrolRadius":4},
+        {"id":"sp_cc_boss5","entityType":"boss","assetId":"boss_crimson_lord","position":[0,0,-82],"rotationY":0,"patrolRadius":8}
+      ],
+      "navMesh": [
+        {"id":"nm_gate","position":[0,0.2,96],"neighbors":["nm_vest"]},
+        {"id":"nm_vest","position":[0,0.2,76],"neighbors":["nm_gate","nm_cross"]},
+        {"id":"nm_cross","position":[0,0.2,50],"neighbors":["nm_vest","nm_wcorr","nm_ecorr","nm_bridge"]},
+        {"id":"nm_wcorr","position":[-26,0.2,50],"neighbors":["nm_cross","nm_torture"]},
+        {"id":"nm_torture","position":[-56,0.2,50],"neighbors":["nm_wcorr","nm_sewer"]},
+        {"id":"nm_sewer","position":[-56,0.2,21],"neighbors":["nm_torture","nm_brood"]},
+        {"id":"nm_brood","position":[-56,0.2,-10],"neighbors":["nm_sewer","nm_wshort"]},
+        {"id":"nm_wshort","position":[-26,0.2,-10],"neighbors":["nm_brood","nm_chapel"]},
+        {"id":"nm_ecorr","position":[26,0.2,50],"neighbors":["nm_cross","nm_lib"]},
+        {"id":"nm_lib","position":[56,0.2,50],"neighbors":["nm_ecorr","nm_catwalk"]},
+        {"id":"nm_catwalk","position":[56,0.2,21],"neighbors":["nm_lib","nm_forge"]},
+        {"id":"nm_forge","position":[56,0.2,-10],"neighbors":["nm_catwalk","nm_vault","nm_eshort"]},
+        {"id":"nm_vault","position":[56,0.2,-37],"neighbors":["nm_forge"]},
+        {"id":"nm_eshort","position":[26,0.2,-10],"neighbors":["nm_forge","nm_chapel"]},
+        {"id":"nm_bridge","position":[0,0.2,20],"neighbors":["nm_cross","nm_chapel"]},
+        {"id":"nm_chapel","position":[0,0.2,-10],"neighbors":["nm_bridge","nm_wshort","nm_eshort","nm_gauntlet"]},
+        {"id":"nm_gauntlet","position":[0,0.2,-40],"neighbors":["nm_chapel","nm_throne"]},
+        {"id":"nm_throne","position":[0,0.2,-78],"neighbors":["nm_gauntlet"]}
       ]
     }
   ]
