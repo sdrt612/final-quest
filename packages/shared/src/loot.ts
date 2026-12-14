@@ -22,18 +22,18 @@ export interface LootItem {
 }
 
 const PREFIXES: LootAffix[] = [
-  { label: '烈焰的', attack: 8, spellPower: 10 },
-  { label: '破军的', attack: 14, critRate: 0.04 },
-  { label: '奥术的', spellPower: 16, critRate: 0.03 },
-  { label: '泰坦的', defense: 14, attack: 6 },
-  { label: '流星的', attack: 11, critRate: 0.07 },
+  { label: '狂怒的', attack: 16, critRate: 0.06 },
+  { label: '血月之', attack: 18, defense: 8 },
+  { label: '先祖的', attack: 14, spellPower: 10, critRate: 0.05 },
+  { label: '泰坦的', defense: 16, attack: 8 },
+  { label: '流星的', attack: 12, critRate: 0.08 },
 ];
 
 const SUFFIXES: LootAffix[] = [
-  { label: '之屠龙', attack: 12, critRate: 0.05 },
-  { label: '之秘法', spellPower: 14 },
-  { label: '之壁垒', defense: 16 },
-  { label: '之迅影', critRate: 0.08, attack: 5 },
+  { label: '之斩首', attack: 16, critRate: 0.06 },
+  { label: '之嗜血', attack: 14, defense: 6 },
+  { label: '之壁垒', defense: 18 },
+  { label: '之狂潮', critRate: 0.09, attack: 8 },
 ];
 
 const BASE_TEMPLATES: Array<{
@@ -44,11 +44,12 @@ const BASE_TEMPLATES: Array<{
   spellPower: number;
   defense: number;
 }> = [
-  { equipmentId: 'eq_greatsword_dawn', baseName: '晨曦巨剑', slot: 'weapon_main', attack: 26, spellPower: 4, defense: 2 },
-  { equipmentId: 'eq_twin_blades_meteor', baseName: '流星双刃', slot: 'weapon_main', attack: 22, spellPower: 8, defense: 0 },
-  { equipmentId: 'eq_staff_obsidian', baseName: '黑曜法杖', slot: 'weapon_main', attack: 8, spellPower: 30, defense: 0 },
-  { equipmentId: 'eq_shield_bastion', baseName: '圣盾壁垒', slot: 'shield', attack: 4, spellPower: 4, defense: 24 },
-  { equipmentId: 'eq_helm_valkyrie', baseName: '炽翼战盔', slot: 'helmet', attack: 6, spellPower: 6, defense: 16 },
+  { equipmentId: 'eq_greataxe_bloodfang', baseName: '血牙狂怒巨斧', slot: 'weapon_main', attack: 34, spellPower: 4, defense: 4 },
+  { equipmentId: 'eq_horned_helm_fury', baseName: '不朽狂战角盔', slot: 'helmet', attack: 12, spellPower: 4, defense: 22 },
+  { equipmentId: 'eq_greatsword_dawn', baseName: '晨曦巨剑', slot: 'weapon_main', attack: 28, spellPower: 4, defense: 2 },
+  { equipmentId: 'eq_twin_blades_meteor', baseName: '流星双刃', slot: 'weapon_main', attack: 24, spellPower: 8, defense: 0 },
+  { equipmentId: 'eq_staff_obsidian', baseName: '黑曜法杖', slot: 'weapon_main', attack: 8, spellPower: 32, defense: 0 },
+  { equipmentId: 'eq_shield_bastion', baseName: '圣盾壁垒', slot: 'shield', attack: 4, spellPower: 4, defense: 26 },
 ];
 
 export const RARITY_COLORS: Record<LootRarity, string> = {
@@ -63,17 +64,17 @@ export function rollLootDrop(tier: 'normal' | 'elite' | 'boss', rng: () => numbe
   const r = rng();
   let rarity: LootRarity = 'common';
   if (tier === 'boss') {
-    rarity = r > 0.35 ? 'legendary' : 'epic';
+    rarity = r > 0.3 ? 'legendary' : 'epic';
   } else if (tier === 'elite') {
-    rarity = r > 0.8 ? 'legendary' : r > 0.45 ? 'epic' : 'rare';
+    rarity = r > 0.75 ? 'legendary' : r > 0.4 ? 'epic' : 'rare';
   } else {
-    rarity = r > 0.92 ? 'epic' : r > 0.65 ? 'rare' : r > 0.3 ? 'magic' : 'common';
+    rarity = r > 0.9 ? 'epic' : r > 0.62 ? 'rare' : r > 0.28 ? 'magic' : 'common';
   }
 
   const tpl = BASE_TEMPLATES[Math.floor(rng() * BASE_TEMPLATES.length)] ?? BASE_TEMPLATES[0];
   const affixes: LootAffix[] = [];
   const rarityMult =
-    rarity === 'legendary' ? 1.7 : rarity === 'epic' ? 1.4 : rarity === 'rare' ? 1.2 : rarity === 'magic' ? 1.08 : 1.0;
+    rarity === 'legendary' ? 1.75 : rarity === 'epic' ? 1.45 : rarity === 'rare' ? 1.22 : rarity === 'magic' ? 1.1 : 1.0;
 
   let displayName = tpl.baseName;
   if (rarity !== 'common') {
@@ -94,7 +95,7 @@ export function rollLootDrop(tier: 'normal' | 'elite' | 'boss', rng: () => numbe
   let attack = Math.round(tpl.attack * rarityMult);
   let spellPower = Math.round(tpl.spellPower * rarityMult);
   let defense = Math.round(tpl.defense * rarityMult);
-  let critRate = rarity === 'legendary' ? 0.12 : rarity === 'epic' ? 0.07 : 0.03;
+  let critRate = rarity === 'legendary' ? 0.14 : rarity === 'epic' ? 0.08 : 0.03;
 
   for (const a of affixes) {
     attack += a.attack ?? 0;

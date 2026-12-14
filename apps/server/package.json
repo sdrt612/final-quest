@@ -1,6 +1,6 @@
 {
   "name": "@final-quest/server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -9,8 +9,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@final-quest/schemas": "1.0.0",
-    "@final-quest/shared": "1.0.0",
+    "@final-quest/schemas": "1.0.1",
+    "@final-quest/shared": "1.0.1",
     "ws": "^8.18.0"
   },
   "devDependencies": {

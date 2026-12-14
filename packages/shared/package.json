@@ -1,6 +1,6 @@
 {
   "name": "@final-quest/shared",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -15,6 +15,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@final-quest/schemas": "1.0.0"
+    "@final-quest/schemas": "1.0.1"
   }
 }

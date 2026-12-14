@@ -5,7 +5,17 @@ export type SkillId =
   | 'whirlwind'
   | 'fireball'
   | 'frost_nova'
-  | 'meteor_strike';
+  | 'meteor_strike'
+  | 'barb_cleave'
+  | 'barb_bash'
+  | 'barb_rend'
+  | 'barb_whirlwind'
+  | 'barb_leap_slam'
+  | 'barb_seismic_slam'
+  | 'barb_hammer_ancients'
+  | 'barb_ancient_spear'
+  | 'barb_earthquake'
+  | 'barb_wrath_berserker';
 
 export type SupportGemId = 'multi_proj' | 'increased_aoe' | 'chain_lightning' | 'life_leech';
 
@@ -35,12 +45,28 @@ export interface ActionSkillDef {
   range: number;
   radius: number;
   angleDeg: number;
-  hitboxShape: 'cone' | 'sphere' | 'projectile' | 'ground_aoe';
+  hitboxShape: 'cone' | 'sphere' | 'projectile' | 'ground_aoe' | 'self_buff';
   projectileCount?: number;
   projectileSpeed?: number;
+  leapDistance?: number;
+  buffDurationMs?: number;
   hitstopMs: number;
   cameraShake: number;
 }
+
+export const BARBARIAN_COMBO_IDS: SkillId[] = ['barb_cleave', 'barb_bash', 'barb_rend'];
+
+export const BARBARIAN_HOTBAR_IDS: SkillId[] = [
+  'barb_whirlwind',
+  'barb_leap_slam',
+  'barb_seismic_slam',
+  'barb_hammer_ancients',
+  'barb_ancient_spear',
+  'barb_earthquake',
+  'barb_wrath_berserker',
+];
+
+export const BARBARIAN_ALL_SKILLS: SkillId[] = [...BARBARIAN_COMBO_IDS, ...BARBARIAN_HOTBAR_IDS];
 
 export const SUPPORT_GEMS: Record<SupportGemId, SupportGemDef> = {
   multi_proj: {
@@ -71,6 +97,213 @@ export const SUPPORT_GEMS: Record<SupportGemId, SupportGemDef> = {
 };
 
 export const ACTION_SKILLS: Record<SkillId, ActionSkillDef> = {
+  // === 野蛮人 10 大专属技能 (Barbarian 10-Skill Kit) ===
+  barb_cleave: {
+    id: 'barb_cleave',
+    name: '顺劈斩 (Cleave)',
+    hotkey: 'LMB·1',
+    style: 'meteor_melee',
+    vfxId: 'vfx_barb_cleave',
+    animName: 'combo1',
+    cooldownMs: 300,
+    manaCost: 0,
+    windupMs: 85,
+    activeMs: 140,
+    recoveryMs: 150,
+    baseDamage: 38,
+    range: 3.8,
+    radius: 3.8,
+    angleDeg: 145,
+    hitboxShape: 'cone',
+    hitstopMs: 45,
+    cameraShake: 0.2,
+  },
+  barb_bash: {
+    id: 'barb_bash',
+    name: '重击震荡 (Furious Bash)',
+    hotkey: 'LMB·2',
+    style: 'meteor_melee',
+    vfxId: 'vfx_barb_bash',
+    animName: 'combo2',
+    cooldownMs: 340,
+    manaCost: 0,
+    windupMs: 95,
+    activeMs: 160,
+    recoveryMs: 170,
+    baseDamage: 52,
+    range: 3.6,
+    radius: 3.6,
+    angleDeg: 110,
+    hitboxShape: 'cone',
+    hitstopMs: 65,
+    cameraShake: 0.32,
+  },
+  barb_rend: {
+    id: 'barb_rend',
+    name: '撕裂血斩 (Blood Rend)',
+    hotkey: 'LMB·3',
+    style: 'meteor_melee',
+    vfxId: 'vfx_barb_rend',
+    animName: 'combo3',
+    cooldownMs: 480,
+    manaCost: 0,
+    windupMs: 120,
+    activeMs: 190,
+    recoveryMs: 220,
+    baseDamage: 74,
+    range: 4.5,
+    radius: 4.5,
+    angleDeg: 360,
+    hitboxShape: 'sphere',
+    hitstopMs: 75,
+    cameraShake: 0.38,
+  },
+  barb_whirlwind: {
+    id: 'barb_whirlwind',
+    name: '狂怒旋风斩 (Whirlwind)',
+    hotkey: '1',
+    style: 'poe_arpg',
+    vfxId: 'vfx_barb_whirlwind',
+    animName: 'combo3',
+    cooldownMs: 2600,
+    manaCost: 14,
+    windupMs: 60,
+    activeMs: 520,
+    recoveryMs: 160,
+    baseDamage: 88,
+    range: 4.8,
+    radius: 4.8,
+    angleDeg: 360,
+    hitboxShape: 'sphere',
+    hitstopMs: 45,
+    cameraShake: 0.3,
+  },
+  barb_leap_slam: {
+    id: 'barb_leap_slam',
+    name: '英勇跃击 (Leap Slam)',
+    hotkey: '2',
+    style: 'poe_arpg',
+    vfxId: 'vfx_barb_leap_slam',
+    animName: 'boss_slam',
+    cooldownMs: 4000,
+    manaCost: 16,
+    windupMs: 140,
+    activeMs: 240,
+    recoveryMs: 180,
+    baseDamage: 96,
+    range: 9.0,
+    radius: 4.6,
+    angleDeg: 360,
+    hitboxShape: 'sphere',
+    leapDistance: 7.5,
+    hitstopMs: 70,
+    cameraShake: 0.48,
+  },
+  barb_seismic_slam: {
+    id: 'barb_seismic_slam',
+    name: '裂地猛击 (Seismic Slam)',
+    hotkey: '3',
+    style: 'poe_arpg',
+    vfxId: 'vfx_barb_seismic_slam',
+    animName: 'boss_slam',
+    cooldownMs: 3600,
+    manaCost: 18,
+    windupMs: 140,
+    activeMs: 200,
+    recoveryMs: 210,
+    baseDamage: 108,
+    range: 9.5,
+    radius: 9.5,
+    angleDeg: 65,
+    hitboxShape: 'cone',
+    hitstopMs: 65,
+    cameraShake: 0.45,
+  },
+  barb_hammer_ancients: {
+    id: 'barb_hammer_ancients',
+    name: '先祖之锤 (Hammer of Ancients)',
+    hotkey: '4',
+    style: 'meteor_melee',
+    vfxId: 'vfx_barb_hota',
+    animName: 'boss_slam',
+    cooldownMs: 4800,
+    manaCost: 24,
+    windupMs: 160,
+    activeMs: 200,
+    recoveryMs: 220,
+    baseDamage: 148,
+    range: 5.0,
+    radius: 4.2,
+    angleDeg: 140,
+    hitboxShape: 'cone',
+    hitstopMs: 90,
+    cameraShake: 0.58,
+  },
+  barb_ancient_spear: {
+    id: 'barb_ancient_spear',
+    name: '上古之矛 (Ancient Spear)',
+    hotkey: '5',
+    style: 'poe_arpg',
+    vfxId: 'vfx_barb_spear',
+    animName: 'cast',
+    cooldownMs: 2200,
+    manaCost: 12,
+    windupMs: 100,
+    activeMs: 140,
+    recoveryMs: 140,
+    baseDamage: 78,
+    range: 24,
+    radius: 1.8,
+    angleDeg: 24,
+    hitboxShape: 'projectile',
+    projectileCount: 1,
+    projectileSpeed: 28,
+    hitstopMs: 35,
+    cameraShake: 0.2,
+  },
+  barb_earthquake: {
+    id: 'barb_earthquake',
+    name: '山崩地裂 (Earthquake)',
+    hotkey: '6',
+    style: 'wow_spell',
+    vfxId: 'vfx_barb_earthquake',
+    animName: 'boss_slam',
+    cooldownMs: 8500,
+    manaCost: 34,
+    windupMs: 220,
+    activeMs: 360,
+    recoveryMs: 240,
+    baseDamage: 185,
+    range: 14,
+    radius: 7.2,
+    angleDeg: 360,
+    hitboxShape: 'ground_aoe',
+    hitstopMs: 95,
+    cameraShake: 0.7,
+  },
+  barb_wrath_berserker: {
+    id: 'barb_wrath_berserker',
+    name: '狂战之怒 (Wrath of Berserker)',
+    hotkey: 'R',
+    style: 'wow_spell',
+    vfxId: 'vfx_barb_wrath',
+    animName: 'cast',
+    cooldownMs: 14000,
+    manaCost: 28,
+    windupMs: 120,
+    activeMs: 240,
+    recoveryMs: 140,
+    baseDamage: 65,
+    range: 6.5,
+    radius: 6.5,
+    angleDeg: 360,
+    hitboxShape: 'self_buff',
+    buffDurationMs: 10000,
+    hitstopMs: 60,
+    cameraShake: 0.5,
+  },
+
+  // === 通用基础技能 ===
   combo_1: {
     id: 'combo_1',
     name: '流云斩·一段',
@@ -256,9 +489,10 @@ export function calculateSkillDamage(
   spellPower: number,
   critRate: number,
   supportGems: SupportGemId[],
-  rng: () => number = Math.random
+  rng: () => number = Math.random,
+  damageBonusMultiplier = 1.0
 ): DamageCalcResult {
-  let dmgMult = 1;
+  let dmgMult = damageBonusMultiplier;
   let radiusMult = 1;
   let projCount = skill.projectileCount ?? 1;
   let leechRatio = 0;

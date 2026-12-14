@@ -1,8 +1,8 @@
 {
   "name": "final-quest",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
-  "description": "Three.js Action MMORPG with 4-mode camera fusion (WoW + Diablo/PoE2 + Meteor + FPP) and AI-ready World/Asset/Quest Studios",
+  "description": "Three.js Action MMORPG with Barbarian 10-skill kit, 18-room 5-boss Crimson Catacombs dungeon, 4-mode camera fusion, CC0 open-source assets, and AI-ready Studios",
   "workspaces": [
     "packages/*",
     "apps/*"
@@ -14,7 +14,8 @@
     "build": "npm --workspace=@final-quest/schemas run build && npm --workspace=@final-quest/shared run build && npm --workspace=@final-quest/server run build && npm --workspace=@final-quest/client run build",
     "typecheck": "npm --workspace=@final-quest/schemas run typecheck && npm --workspace=@final-quest/shared run typecheck && npm --workspace=@final-quest/server run typecheck && npm --workspace=@final-quest/client run typecheck",
     "validate:manifests": "node tools/asset-pipeline/validate-manifests.mjs",
-    "assets:catalog": "node tools/asset-pipeline/opensource-catalog.mjs"
+    "assets:catalog": "node tools/asset-pipeline/opensource-catalog.mjs",
+    "assets:download": "node tools/asset-pipeline/download-opensource-assets.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.3"

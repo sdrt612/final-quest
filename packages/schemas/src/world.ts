@@ -10,6 +10,7 @@ export const LightingPresetSchema = z.enum([
   'tavern',
   'cave_crystal',
   'dungeon_obsidian',
+  'crimson_catacombs',
 ]);
 
 export const PortalSchema = z.object({
@@ -48,6 +49,12 @@ export const PropPlacementSchema = z.object({
     'banner',
     'crate',
     'campfire',
+    'cage',
+    'brazier',
+    'bookshelf',
+    'throne',
+    'bone_pile',
+    'chain',
   ]),
   position: Vec3Schema,
   rotationY: z.number().default(0),
@@ -61,7 +68,7 @@ export const BuildingSchema = z.object({
   id: z.string(),
   name: z.string(),
   position: Vec3Schema,
-  size: Vec3Schema, // [width, height, depth]
+  size: Vec3Schema,
   rotationY: z.number().default(0),
   wallColor: z.string().default('#7c6d5c'),
   roofColor: z.string().default('#5a2d24'),
@@ -75,7 +82,7 @@ export const DungeonRoomSchema = z.object({
   id: z.string(),
   kind: z.enum(['entry', 'corridor', 'hall', 'chamber', 'trap_room', 'boss_arena', 'cave_chamber']),
   position: Vec3Schema,
-  size: Vec3Schema, // [width, height, depth]
+  size: Vec3Schema,
   connectors: z.array(z.enum(['north', 'south', 'east', 'west'])).default([]),
   floorColor: z.string().default('#2c2a35'),
   wallColor: z.string().default('#3f3b4d'),
@@ -111,7 +118,7 @@ export const ZoneSchema = z.object({
 });
 
 export const WorldManifestSchema = z.object({
-  version: z.string().default('1.0.0'),
+  version: z.string().default('1.0.1'),
   worldName: z.string(),
   defaultZoneId: z.string(),
   zones: z.array(ZoneSchema).min(1),
