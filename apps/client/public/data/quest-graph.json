@@ -1,0 +1,126 @@
+{
+  "version": "1.0.0",
+  "questId": "quest_shattered_seal",
+  "title": "碎裂的黑曜封印",
+  "summary": "晨曦谷地的封印正在崩溃。调查语晶山洞的异动，并深入黑曜圣殿击败三阶段 Boss 深渊守望者·玛拉科尔。",
+  "startNodeId": "q_intro",
+  "source": "ai-generated",
+  "nodes": [
+    {
+      "id": "q_intro",
+      "type": "dialogue",
+      "title": "长老的紧急召唤",
+      "speaker": "长老·奥德里克",
+      "speakerAssetId": "char_elder_aldric",
+      "speakerAnim": "cast",
+      "text": "旅者，晨曦谷地北侧的黑曜祭坛刚刚发出裂响！深渊守望者·玛拉科尔已经苏醒，它的虚空震击正在吞噬整片裂谷。",
+      "cameraShot": {
+        "position": [3.2, 2.1, 4.2],
+        "lookAt": [0, 1.4, 0],
+        "fov": 44,
+        "transitionMs": 700
+      },
+      "nextNodeId": "q_choice_route",
+      "choices": []
+    },
+    {
+      "id": "q_choice_route",
+      "type": "choice",
+      "title": "选择进攻路线",
+      "speaker": "长老·奥德里克",
+      "speakerAssetId": "char_elder_aldric",
+      "speakerAnim": "idle",
+      "text": "你可以先潜入语晶山洞夺取共鸣水晶削弱守望者，或者直接从大世界北侧传送门强攻黑曜圣殿。你怎么决定？",
+      "cameraShot": {
+        "position": [-2.8, 1.9, 3.8],
+        "lookAt": [0, 1.35, 0],
+        "fov": 46,
+        "transitionMs": 650
+      },
+      "choices": [
+        {
+          "id": "ch_cave",
+          "label": "先探查「语晶山洞」，击碎水晶魔像（稳健路线）",
+          "nextNodeId": "q_obj_cave",
+          "conditions": [],
+          "setFlags": { "route": "cave_first", "crystalBuff": true }
+        },
+        {
+          "id": "ch_direct",
+          "label": "直接强闯「黑曜圣殿」正门（高难速通）",
+          "nextNodeId": "q_cutscene_sanctum",
+          "conditions": [{ "key": "playerLevel", "op": "gte", "value": 1 }],
+          "setFlags": { "route": "direct_assault", "crystalBuff": false }
+        }
+      ]
+    },
+    {
+      "id": "q_obj_cave",
+      "type": "objective",
+      "title": "目标：净化语晶山洞",
+      "speaker": "任务追踪",
+      "text": "前往晨曦谷地东侧进入「语晶山洞」，击败深处的语晶魔像，获得破盾共鸣效果。",
+      "objective": {
+        "kind": "kill",
+        "targetId": "mob_crystal_golem",
+        "targetLabel": "击败 语晶魔像 (Elite)",
+        "requiredCount": 1
+      },
+      "nextNodeId": "q_cutscene_sanctum",
+      "choices": []
+    },
+    {
+      "id": "q_cutscene_sanctum",
+      "type": "cutscene",
+      "title": "过场演出：黑曜圣殿苏醒",
+      "speaker": "深渊守望者 · 玛拉科尔",
+      "speakerAssetId": "boss_abyssal_warden",
+      "speakerAnim": "boss_slam",
+      "text": "「凡人，你们的钢铁与法术在虚空面前毫无意义……迎接三阶段的审判吧！」",
+      "cameraShot": {
+        "position": [0, 4.8, 9.5],
+        "lookAt": [0, 2.3, 0],
+        "fov": 52,
+        "transitionMs": 1000
+      },
+      "nextNodeId": "q_obj_boss",
+      "choices": []
+    },
+    {
+      "id": "q_obj_boss",
+      "type": "objective",
+      "title": "最终目标：击败深渊守望者",
+      "speaker": "任务追踪",
+      "text": "在黑曜圣殿 Boss 祭坛灵活切换视角，闪避红圈震击并利用连招与技能石击败深渊守望者·玛拉科尔。",
+      "objective": {
+        "kind": "kill",
+        "targetId": "boss_abyssal_warden",
+        "targetLabel": "击败 深渊守望者 · 玛拉科尔",
+        "requiredCount": 1
+      },
+      "nextNodeId": "q_reward",
+      "choices": []
+    },
+    {
+      "id": "q_reward",
+      "type": "reward",
+      "title": "封印重铸 · 传说嘉奖",
+      "speaker": "长老·奥德里克",
+      "speakerAssetId": "char_elder_aldric",
+      "speakerAnim": "cast",
+      "text": "干得漂亮！黑曜封印已恢复稳定，请收下晨曦巨剑与炽翼战盔，新的深渊裂隙仍在远方等待着你。",
+      "cameraShot": {
+        "position": [2.2, 1.9, 3.6],
+        "lookAt": [0, 1.4, 0],
+        "fov": 42,
+        "transitionMs": 750
+      },
+      "reward": {
+        "xp": 2500,
+        "gold": 800,
+        "equipmentIds": ["eq_greatsword_dawn", "eq_helm_valkyrie"]
+      },
+      "choices": []
+    }
+  ]
+}

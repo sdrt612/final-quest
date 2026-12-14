@@ -1,0 +1,343 @@
+{
+  "version": "1.0.0",
+  "worldName": "晨曦裂谷 · Final Quest World",
+  "defaultZoneId": "overworld_dawnspire",
+  "zones": [
+    {
+      "id": "overworld_dawnspire",
+      "name": "晨曦谷地 (Overworld)",
+      "zoneType": "overworld",
+      "description": "开放大世界主区域：包含铁炉酒馆（可无缝入内）、营火广场、任务长老、游荡哥布林与通往水晶山洞和黑曜地下城的传送门。",
+      "source": "ai-generated",
+      "lighting": "dawn",
+      "fogColor": "#1d293b",
+      "fogDensity": 0.008,
+      "groundColor": "#365436",
+      "bounds": [140, 140],
+      "terrainAmplitude": 2.4,
+      "playerSpawn": [0, 0, 12],
+      "buildings": [
+        {
+          "id": "bld_ironhearth_tavern",
+          "name": "铁炉酒馆与铁匠铺",
+          "position": [-14, 0, -4],
+          "size": [14, 6.5, 11],
+          "rotationY": 0.25,
+          "wallColor": "#7c6b58",
+          "roofColor": "#6b2e26",
+          "enterable": true,
+          "doorSide": "south",
+          "interiorZoneId": "interior_tavern",
+          "interiorProps": [
+            { "id": "tav_table_1", "kind": "table", "position": [-3, 0, 0], "rotationY": 0, "scale": 1.1, "collidable": true },
+            { "id": "tav_barrel_1", "kind": "barrel", "position": [4, 0, -2], "rotationY": 0, "scale": 1.0, "collidable": true },
+            { "id": "tav_anvil_1", "kind": "anvil", "position": [4.5, 0, 2.5], "rotationY": 0.4, "scale": 1.1, "collidable": true },
+            { "id": "tav_torch_1", "kind": "torch", "position": [0, 2.5, -4.5], "rotationY": 0, "scale": 1, "emissive": "#ff8822", "collidable": false }
+          ]
+        },
+        {
+          "id": "bld_watchtower",
+          "name": "裂谷哨塔",
+          "position": [18, 0, -14],
+          "size": [7, 12, 7],
+          "rotationY": -0.2,
+          "wallColor": "#636a75",
+          "roofColor": "#2e3c54",
+          "enterable": true,
+          "doorSide": "south",
+          "interiorProps": [
+            { "id": "wt_crate_1", "kind": "crate", "position": [0, 0, -1.5], "rotationY": 0.3, "scale": 1, "collidable": true }
+          ]
+        }
+      ],
+      "rooms": [],
+      "props": [
+        { "id": "ow_campfire", "kind": "campfire", "position": [0, 0, 3], "rotationY": 0, "scale": 1.2, "emissive": "#ff6d1f", "collidable": true },
+        { "id": "ow_banner_1", "kind": "banner", "position": [-5, 0, 4], "rotationY": 0.3, "scale": 1.2, "color": "#c93b2b", "collidable": false },
+        { "id": "ow_banner_2", "kind": "banner", "position": [5, 0, 4], "rotationY": -0.3, "scale": 1.2, "color": "#2b6fc9", "collidable": false },
+        { "id": "ow_tree_1", "kind": "tree", "position": [-24, 0, 14], "rotationY": 0.4, "scale": 1.4, "collidable": true },
+        { "id": "ow_tree_2", "kind": "tree", "position": [-28, 0, -16], "rotationY": 1.2, "scale": 1.6, "collidable": true },
+        { "id": "ow_tree_3", "kind": "tree", "position": [24, 0, 12], "rotationY": 2.1, "scale": 1.5, "collidable": true },
+        { "id": "ow_tree_4", "kind": "tree", "position": [30, 0, -6], "rotationY": 0.8, "scale": 1.3, "collidable": true },
+        { "id": "ow_tree_5", "kind": "tree", "position": [-8, 0, -28], "rotationY": 1.7, "scale": 1.7, "collidable": true },
+        { "id": "ow_tree_6", "kind": "tree", "position": [10, 0, 26], "rotationY": 0.5, "scale": 1.4, "collidable": true },
+        { "id": "ow_rock_1", "kind": "rock", "position": [16, 0, 16], "rotationY": 0.6, "scale": 2.2, "collidable": true },
+        { "id": "ow_rock_2", "kind": "rock", "position": [-20, 0, -24], "rotationY": 1.9, "scale": 2.6, "collidable": true },
+        { "id": "ow_crystal_1", "kind": "crystal", "position": [26, 0, -22], "rotationY": 0.4, "scale": 1.8, "color": "#38bdf8", "emissive": "#0ea5e9", "collidable": true },
+        { "id": "ow_altar", "kind": "altar", "position": [0, 0, -26], "rotationY": 0, "scale": 1.5, "emissive": "#a855f7", "collidable": true }
+      ],
+      "portals": [
+        {
+          "id": "portal_to_tavern",
+          "label": "进入 铁炉酒馆室内",
+          "position": [-12.5, 0, 2.2],
+          "radius": 2.2,
+          "targetZoneId": "interior_tavern",
+          "targetSpawn": [0, 0, 6],
+          "seamless": true
+        },
+        {
+          "id": "portal_to_cave",
+          "label": "进入 语晶山洞 (Cave)",
+          "position": [24, 0, -22],
+          "radius": 3.0,
+          "targetZoneId": "cave_whispering_crystal",
+          "targetSpawn": [0, 0, 16],
+          "seamless": false
+        },
+        {
+          "id": "portal_to_dungeon",
+          "label": "进入 黑曜圣殿地下城 (Dungeon)",
+          "position": [0, 0, -28],
+          "radius": 3.2,
+          "targetZoneId": "dungeon_obsidian_sanctum",
+          "targetSpawn": [0, 0, 28],
+          "seamless": false
+        }
+      ],
+      "spawns": [
+        { "id": "sp_npc_elder", "entityType": "npc", "assetId": "char_elder_aldric", "position": [3.5, 0, 5.5], "rotationY": -0.5, "patrolRadius": 0, "questId": "quest_shattered_seal" },
+        { "id": "sp_mob_goblin_1", "entityType": "monster", "assetId": "mob_goblin_raider", "position": [12, 0, -4], "rotationY": 1.4, "patrolRadius": 6 },
+        { "id": "sp_mob_goblin_2", "entityType": "monster", "assetId": "mob_goblin_raider", "position": [16, 0, 5], "rotationY": 2.1, "patrolRadius": 6 },
+        { "id": "sp_mob_skel_1", "entityType": "monster", "assetId": "mob_skeleton_archer", "position": [-6, 0, -16], "rotationY": 0.2, "patrolRadius": 5 }
+      ],
+      "navMesh": [
+        { "id": "n_spawn", "position": [0, 0.2, 12], "neighbors": ["n_plaza"] },
+        { "id": "n_plaza", "position": [0, 0.2, 3], "neighbors": ["n_spawn", "n_tavern", "n_east", "n_north"] },
+        { "id": "n_tavern", "position": [-12.5, 0.2, 2.2], "neighbors": ["n_plaza"] },
+        { "id": "n_east", "position": [14, 0.2, -2], "neighbors": ["n_plaza", "n_cave"] },
+        { "id": "n_cave", "position": [24, 0.2, -22], "neighbors": ["n_east", "n_north"] },
+        { "id": "n_north", "position": [0, 0.2, -26], "neighbors": ["n_plaza", "n_cave"] }
+      ]
+    },
+    {
+      "id": "interior_tavern",
+      "name": "铁炉酒馆室内 (Building Interior)",
+      "zoneType": "building_interior",
+      "description": "建筑内部场景示例：暖色调壁炉光照、木质梁柱、铁匠锻造台与酒馆长桌，支持第一人称与近距越肩探索。",
+      "source": "ai-generated",
+      "lighting": "tavern",
+      "fogColor": "#231712",
+      "fogDensity": 0.018,
+      "groundColor": "#4a3324",
+      "bounds": [28, 22],
+      "terrainAmplitude": 0,
+      "playerSpawn": [0, 0, 6],
+      "buildings": [],
+      "rooms": [
+        {
+          "id": "room_tavern_main",
+          "kind": "hall",
+          "position": [0, 0, 0],
+          "size": [22, 7.5, 16],
+          "connectors": ["south"],
+          "floorColor": "#4c3525",
+          "wallColor": "#6e5542",
+          "lightColor": "#ff9e44",
+          "lightIntensity": 2.8
+        }
+      ],
+      "props": [
+        { "id": "it_table_1", "kind": "table", "position": [-5, 0, 1], "rotationY": 0, "scale": 1.3, "collidable": true },
+        { "id": "it_table_2", "kind": "table", "position": [5, 0, 1], "rotationY": 0.1, "scale": 1.3, "collidable": true },
+        { "id": "it_anvil", "kind": "anvil", "position": [7.5, 0, -4.5], "rotationY": -0.5, "scale": 1.25, "collidable": true },
+        { "id": "it_campfire", "kind": "campfire", "position": [0, 0, -5.5], "rotationY": 0, "scale": 1.1, "emissive": "#ff6a1a", "collidable": true },
+        { "id": "it_barrel_1", "kind": "barrel", "position": [-8.5, 0, -5], "rotationY": 0, "scale": 1.1, "collidable": true },
+        { "id": "it_barrel_2", "kind": "barrel", "position": [-7.2, 0, -5.4], "rotationY": 0.4, "scale": 1.0, "collidable": true },
+        { "id": "it_torch_l", "kind": "torch", "position": [-9.5, 3, 0], "rotationY": 0, "scale": 1.1, "emissive": "#ff9c38", "collidable": false },
+        { "id": "it_torch_r", "kind": "torch", "position": [9.5, 3, 0], "rotationY": 0, "scale": 1.1, "emissive": "#ff9c38", "collidable": false }
+      ],
+      "portals": [
+        {
+          "id": "portal_tavern_exit",
+          "label": "离开酒馆 → 晨曦谷地",
+          "position": [0, 0, 7.2],
+          "radius": 2.2,
+          "targetZoneId": "overworld_dawnspire",
+          "targetSpawn": [-11, 0, 5],
+          "seamless": true
+        }
+      ],
+      "spawns": [
+        { "id": "sp_npc_smith", "entityType": "npc", "assetId": "char_elder_aldric", "position": [6.5, 0, -3], "rotationY": -0.8, "patrolRadius": 0 }
+      ],
+      "navMesh": [
+        { "id": "n_door", "position": [0, 0.2, 6.5], "neighbors": ["n_center"] },
+        { "id": "n_center", "position": [0, 0.2, 0], "neighbors": ["n_door", "n_hearth", "n_smith"] },
+        { "id": "n_hearth", "position": [0, 0.2, -3.5], "neighbors": ["n_center"] },
+        { "id": "n_smith", "position": [6, 0.2, -3], "neighbors": ["n_center"] }
+      ]
+    },
+    {
+      "id": "cave_whispering_crystal",
+      "name": "语晶山洞 (Crystal Cave)",
+      "zoneType": "cave",
+      "description": "地下溶洞与矿脉通道：由双层洞厅与狭长隧道组成，布满发光水晶簇、钟乳石与水晶魔像精英怪。",
+      "source": "ai-generated",
+      "lighting": "cave_crystal",
+      "fogColor": "#0c192c",
+      "fogDensity": 0.022,
+      "groundColor": "#232a38",
+      "bounds": [64, 64],
+      "terrainAmplitude": 0.8,
+      "playerSpawn": [0, 0, 16],
+      "buildings": [],
+      "rooms": [
+        {
+          "id": "cave_entry",
+          "kind": "cave_chamber",
+          "position": [0, 0, 14],
+          "size": [16, 9, 14],
+          "connectors": ["north", "south"],
+          "floorColor": "#202836",
+          "wallColor": "#2e394d",
+          "lightColor": "#38bdf8",
+          "lightIntensity": 2.6
+        },
+        {
+          "id": "cave_tunnel",
+          "kind": "corridor",
+          "position": [0, 0, 0],
+          "size": [8, 7, 14],
+          "connectors": ["north", "south"],
+          "floorColor": "#1d2431",
+          "wallColor": "#2a3345",
+          "lightColor": "#22d3ee",
+          "lightIntensity": 2.0
+        },
+        {
+          "id": "cave_core",
+          "kind": "cave_chamber",
+          "position": [0, 0, -16],
+          "size": [22, 11, 18],
+          "connectors": ["south"],
+          "floorColor": "#1b2230",
+          "wallColor": "#2d3550",
+          "lightColor": "#818cf8",
+          "lightIntensity": 3.0
+        }
+      ],
+      "props": [
+        { "id": "cv_crys_1", "kind": "crystal", "position": [-5, 0, 11], "rotationY": 0.4, "scale": 2.2, "color": "#38bdf8", "emissive": "#0284c7", "collidable": true },
+        { "id": "cv_crys_2", "kind": "crystal", "position": [6, 0, -12], "rotationY": 1.2, "scale": 2.8, "color": "#a78bfa", "emissive": "#7c3aed", "collidable": true },
+        { "id": "cv_crys_3", "kind": "crystal", "position": [-7, 0, -18], "rotationY": 2.0, "scale": 2.6, "color": "#22d3ee", "emissive": "#06b6d4", "collidable": true },
+        { "id": "cv_stal_1", "kind": "stalactite", "position": [-3, 6.5, 2], "rotationY": 0, "scale": 1.6, "collidable": false },
+        { "id": "cv_stal_2", "kind": "stalactite", "position": [3, 6.5, -3], "rotationY": 0.5, "scale": 1.8, "collidable": false },
+        { "id": "cv_rock_1", "kind": "rock", "position": [4.5, 0, 12], "rotationY": 0.9, "scale": 1.8, "collidable": true },
+        { "id": "cv_altar", "kind": "altar", "position": [0, 0, -21], "rotationY": 0, "scale": 1.4, "emissive": "#38bdf8", "collidable": true }
+      ],
+      "portals": [
+        {
+          "id": "portal_cave_exit",
+          "label": "返回 晨曦谷地",
+          "position": [0, 0, 19.5],
+          "radius": 2.5,
+          "targetZoneId": "overworld_dawnspire",
+          "targetSpawn": [22, 0, -18],
+          "seamless": false
+        },
+        {
+          "id": "portal_cave_to_dungeon",
+          "label": "暗道潜入 黑曜圣殿",
+          "position": [0, 0, -23],
+          "radius": 2.6,
+          "targetZoneId": "dungeon_obsidian_sanctum",
+          "targetSpawn": [0, 0, 28],
+          "seamless": false
+        }
+      ],
+      "spawns": [
+        { "id": "sp_cave_golem", "entityType": "monster", "assetId": "mob_crystal_golem", "position": [0, 0, -15], "rotationY": 0, "patrolRadius": 5 },
+        { "id": "sp_cave_skel", "entityType": "monster", "assetId": "mob_skeleton_archer", "position": [-2, 0, 2], "rotationY": 0, "patrolRadius": 3 }
+      ],
+      "navMesh": [
+        { "id": "cn_1", "position": [0, 0.2, 16], "neighbors": ["cn_2"] },
+        { "id": "cn_2", "position": [0, 0.2, 0], "neighbors": ["cn_1", "cn_3"] },
+        { "id": "cn_3", "position": [0, 0.2, -16], "neighbors": ["cn_2"] }
+      ]
+    },
+    {
+      "id": "dungeon_obsidian_sanctum",
+      "name": "黑曜圣殿 (Modular Dungeon & Boss Arena)",
+      "zoneType": "dungeon",
+      "description": "模块化地下城副本：入口大厅 → 火炬长廊 → 守卫前厅 → 最终 Boss 祭坛（深渊守望者·玛拉科尔，三阶段机制战）。",
+      "source": "ai-generated",
+      "lighting": "dungeon_obsidian",
+      "fogColor": "#140d1c",
+      "fogDensity": 0.018,
+      "groundColor": "#1d1926",
+      "bounds": [90, 96],
+      "terrainAmplitude": 0,
+      "playerSpawn": [0, 0, 28],
+      "buildings": [],
+      "rooms": [
+        {
+          "id": "dg_entry",
+          "kind": "entry",
+          "position": [0, 0, 26],
+          "size": [16, 9, 14],
+          "connectors": ["north"],
+          "floorColor": "#272334",
+          "wallColor": "#3c354f",
+          "lightColor": "#fb923c",
+          "lightIntensity": 2.4
+        },
+        {
+          "id": "dg_corridor",
+          "kind": "corridor",
+          "position": [0, 0, 11],
+          "size": [9, 8, 16],
+          "connectors": ["north", "south"],
+          "floorColor": "#221e2e",
+          "wallColor": "#38314a",
+          "lightColor": "#f97316",
+          "lightIntensity": 2.2
+        },
+        {
+          "id": "dg_boss_arena",
+          "kind": "boss_arena",
+          "position": [0, 0, -14],
+          "size": [34, 14, 34],
+          "connectors": ["south"],
+          "floorColor": "#1c1626",
+          "wallColor": "#322645",
+          "lightColor": "#c084fc",
+          "lightIntensity": 3.4
+        }
+      ],
+      "props": [
+        { "id": "dg_pillar_1", "kind": "pillar", "position": [-10, 0, -6], "rotationY": 0, "scale": 1.6, "collidable": true },
+        { "id": "dg_pillar_2", "kind": "pillar", "position": [10, 0, -6], "rotationY": 0, "scale": 1.6, "collidable": true },
+        { "id": "dg_pillar_3", "kind": "pillar", "position": [-10, 0, -22], "rotationY": 0, "scale": 1.6, "collidable": true },
+        { "id": "dg_pillar_4", "kind": "pillar", "position": [10, 0, -22], "rotationY": 0, "scale": 1.6, "collidable": true },
+        { "id": "dg_torch_1", "kind": "torch", "position": [-3.8, 3.2, 16], "rotationY": 0, "scale": 1.1, "emissive": "#fb923c", "collidable": false },
+        { "id": "dg_torch_2", "kind": "torch", "position": [3.8, 3.2, 16], "rotationY": 0, "scale": 1.1, "emissive": "#fb923c", "collidable": false },
+        { "id": "dg_torch_3", "kind": "torch", "position": [-3.8, 3.2, 6], "rotationY": 0, "scale": 1.1, "emissive": "#fb923c", "collidable": false },
+        { "id": "dg_torch_4", "kind": "torch", "position": [3.8, 3.2, 6], "rotationY": 0, "scale": 1.1, "emissive": "#fb923c", "collidable": false },
+        { "id": "dg_altar", "kind": "altar", "position": [0, 0, -28], "rotationY": 0, "scale": 2.0, "emissive": "#c084fc", "collidable": true }
+      ],
+      "portals": [
+        {
+          "id": "portal_dg_exit",
+          "label": "撤离副本 → 晨曦谷地",
+          "position": [0, 0, 31],
+          "radius": 2.5,
+          "targetZoneId": "overworld_dawnspire",
+          "targetSpawn": [0, 0, -22],
+          "seamless": false
+        }
+      ],
+      "spawns": [
+        { "id": "sp_dg_skel_1", "entityType": "monster", "assetId": "mob_skeleton_archer", "position": [-2.5, 0, 12], "rotationY": 0, "patrolRadius": 3 },
+        { "id": "sp_dg_skel_2", "entityType": "monster", "assetId": "mob_skeleton_archer", "position": [2.5, 0, 10], "rotationY": 0, "patrolRadius": 3 },
+        { "id": "sp_dg_boss", "entityType": "boss", "assetId": "boss_abyssal_warden", "position": [0, 0, -16], "rotationY": 0, "patrolRadius": 4 }
+      ],
+      "navMesh": [
+        { "id": "dn_entry", "position": [0, 0.2, 26], "neighbors": ["dn_corr"] },
+        { "id": "dn_corr", "position": [0, 0.2, 11], "neighbors": ["dn_entry", "dn_arena_s"] },
+        { "id": "dn_arena_s", "position": [0, 0.2, -2], "neighbors": ["dn_corr", "dn_arena_c"] },
+        { "id": "dn_arena_c", "position": [0, 0.2, -16], "neighbors": ["dn_arena_s"] }
+      ]
+    }
+  ]
+}
